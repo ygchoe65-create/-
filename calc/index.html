@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff7f2">
+<meta name="description" content="번호로 찾는 오늘의 쇼핑꿀템 10선과 100g 단위당 가성비·통신비 위약금·부업 시급 계산기 3종을 한 화면에서 무료로 계산해 보세요.">
+<title>✨ 오늘의 쇼핑꿀템 & 가성비 계산기</title>
+<style>
+  :root{
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --ink:#19202e;
+    --muted:#5d6675;
+    --line:#e5e9f0;
+    --brand:#ff5a2c;
+    --brand-soft:#fff1ea;
+    --brand-ink:#c93d12;
+    --teal:#0e9f8a;
+    --teal-soft:#e6f7f3;
+    --blue:#2f6fed;
+    --blue-soft:#eaf1ff;
+    --violet:#7a4ddb;
+    --violet-soft:#f1ebff;
+    --amber:#b26a00;
+    --amber-soft:#fff4d9;
+    --radius:16px;
+    --shadow:0 2px 10px rgba(25,32,46,.06), 0 1px 2px rgba(25,32,46,.04);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    padding-bottom:calc(78px + env(safe-area-inset-bottom));
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  a{color:inherit;}
+  button,input,select{font:inherit;color:inherit;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px;}
+
+  /* ---------- header ---------- */
+  .top{
+    position:sticky;top:0;z-index:20;
+    background:linear-gradient(180deg,#fff7f2 0%,#fffdfb 70%,rgba(255,253,251,.96) 100%);
+    border-bottom:1px solid var(--line);
+    padding-top:14px;
+  }
+  .brandline{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--brand-ink);letter-spacing:.02em;margin:0 0 2px;}
+  h1{
+    font-size:clamp(19px,5.4vw,25px);
+    line-height:1.25;
+    margin:0 0 4px;
+    letter-spacing:-.02em;
+    font-weight:800;
+  }
+  h1 .amp{color:var(--brand);}
+  .sub{margin:0 0 10px;font-size:12.5px;color:var(--muted);}
+  .search{
+    display:flex;align-items:center;gap:8px;
+    background:#fff;border:1.5px solid #ffd2c2;border-radius:14px;
+    padding:0 10px;margin-bottom:10px;
+    box-shadow:0 2px 8px rgba(255,90,44,.08);
+  }
+  .search:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,90,44,.15);}
+  .search .ico{font-size:16px;line-height:1;flex:none;}
+  .search input{
+    flex:1;min-width:0;border:0;outline:0;background:transparent;
+    height:46px;font-size:16px;padding:0;
+  }
+  .search input::placeholder{color:#98a1b0;}
+  .search input::-webkit-search-cancel-button{display:none;}
+  .search .clr{
+    flex:none;border:0;background:#eef1f5;color:#4b5563;border-radius:50%;
+    width:28px;height:28px;font-size:12px;line-height:1;cursor:pointer;
+  }
+  .chips{
+    display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:none;border:1px solid var(--line);background:#fff;color:#374151;
+    border-radius:999px;padding:0 14px;height:40px;font-size:13.5px;font-weight:600;
+    cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s,color .12s;
+  }
+  .chip:active{transform:scale(.98);}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .chip small{font-weight:600;opacity:.75;margin-left:3px;}
+
+  /* ---------- result bar ---------- */
+  main{padding-top:12px;}
+  .resultbar{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:2px 0 10px;flex-wrap:wrap;}
+  .resultbar .cnt{font-size:13px;font-weight:700;color:#374151;}
+  .resultbar .cnt b{color:var(--brand-ink);}
+  .resultbar .note{font-size:11.5px;color:var(--muted);}
+
+  /* ---------- product cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 14px 12px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .badge{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--brand);color:#fff;font-weight:800;font-size:13.5px;
+    border-radius:9px;padding:3px 8px;letter-spacing:.01em;min-width:48px;
+  }
+  .badge.c200{background:#e0457b;}
+  .badge.c300{background:var(--teal);}
+  .badge.c400{background:var(--blue);}
+  .badge.c600{background:var(--violet);}
+  .cattag{font-size:11.5px;font-weight:700;color:var(--muted);background:#f1f4f8;border-radius:7px;padding:2px 7px;}
+  .price{margin-left:auto;font-size:12.5px;font-weight:700;color:#374151;white-space:nowrap;}
+  .card h3{margin:2px 0 0;font-size:16px;line-height:1.35;letter-spacing:-.01em;font-weight:700;}
+  .feat{margin:0;font-size:13px;color:var(--muted);}
+  .go{
+    margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand-ink);
+    font-weight:800;font-size:14.5px;text-decoration:none;border:1px solid #ffd7c9;
+    transition:background .12s;
+  }
+  .go:active{background:#ffe2d6;}
+  .go.store{background:var(--violet-soft);color:#5b34b5;border-color:#ddd0fb;}
+  .go .arrow{font-weight:800;}
+
+  .empty{
+    display:none;text-align:center;padding:36px 16px;background:#fff;border:1px dashed #cfd6e0;border-radius:var(--radius);color:var(--muted);
+  }
+  .empty.on{display:block;}
+  .empty .big{font-size:30px;display:block;margin-bottom:6px;}
+  .empty button{margin-top:12px;border:0;background:var(--ink);color:#fff;border-radius:10px;height:42px;padding:0 18px;font-weight:700;cursor:pointer;}
+
+  /* ---------- calculators ---------- */
+  .calc{margin-top:26px;}
+  .sec-title{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:19px;letter-spacing:-.02em;font-weight:800;}
+  .sec-desc{margin:0 0 12px;font-size:12.5px;color:var(--muted);}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#e9edf3;padding:5px;border-radius:14px;margin-bottom:12px;}
+  .tab{
+    border:0;background:transparent;border-radius:10px;min-height:44px;padding:4px 2px;
+    font-size:13px;font-weight:700;color:#4b5563;cursor:pointer;line-height:1.25;
+  }
+  .tab .em{display:block;font-size:16px;line-height:1.2;}
+  .tab[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(25,32,46,.12);}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;display:none;}
+  .panel.on{display:block;}
+  .panel h3{margin:0 0 2px;font-size:16.5px;font-weight:800;letter-spacing:-.01em;}
+  .panel .pdesc{margin:0 0 12px;font-size:12.5px;color:var(--muted);}
+
+  .field{display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .field label{font-size:12px;font-weight:700;color:#4b5563;}
+  .inp{
+    display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:12px;background:#fbfcfe;padding:0 10px;
+  }
+  .inp:focus-within{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(255,90,44,.12);}
+  .inp input, .inp select{
+    border:0;outline:0;background:transparent;height:44px;font-size:16px;font-weight:700;width:100%;min-width:0;padding:0;
+  }
+  .inp .suf{flex:none;font-size:12.5px;font-weight:700;color:var(--muted);}
+  .inp input[type=number]{-moz-appearance:textfield;appearance:textfield;}
+  .inp input[type=number]::-webkit-outer-spin-button,
+  .inp input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .rows{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .prodblock{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfcfe;margin-bottom:10px;}
+  .prodblock .ptitle{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;margin-bottom:8px;}
+  .dotA,.dotB{width:10px;height:10px;border-radius:50%;display:inline-block;}
+  .dotA{background:var(--brand);}
+  .dotB{background:var(--blue);}
+  .unitrow{display:flex;align-items:center;gap:8px;margin:2px 0 10px;}
+  .unitrow label{font-size:12px;font-weight:700;color:#4b5563;flex:none;}
+  .unitrow .inp{flex:1;max-width:150px;}
+  .unitrow select{height:40px;font-size:14px;}
+
+  .results{margin-top:14px;border-radius:14px;background:#f7f9fc;border:1px solid var(--line);padding:12px;}
+  .res-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;font-size:13.5px;}
+  .res-row + .res-row{border-top:1px dashed #e1e6ee;}
+  .res-row .k{color:var(--muted);font-weight:600;}
+  .res-row .v{font-weight:800;text-align:right;}
+  .res-row .v.neg{color:#d92d20;}
+  .res-row .v.pos{color:#087443;}
+  .verdict{
+    margin-top:10px;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:800;line-height:1.4;
+    background:var(--teal-soft);color:#075e51;border:1px solid #bfeae1;
+  }
+  .verdict.warn{background:#fff1ee;color:#b42318;border-color:#ffd0c7;}
+  .verdict.plain{background:#eef1f5;color:#374151;border-color:#dde2ea;}
+  .verdict .vs{display:block;font-size:12.5px;font-weight:600;margin-top:2px;opacity:.9;}
+  .bigres{
+    text-align:center;border-radius:14px;padding:14px 10px 12px;margin-top:12px;
+    background:linear-gradient(135deg,#fff3ec,#eaf7f4);border:1px solid #ffe0d2;
+  }
+  .bigres .lab{font-size:12px;font-weight:700;color:var(--muted);}
+  .bigres .val{font-size:28px;font-weight:900;letter-spacing:-.02em;color:var(--brand-ink);line-height:1.2;margin-top:2px;}
+  .bigres .val small{font-size:15px;font-weight:800;margin-left:2px;}
+  .bigres .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .finenote{margin:10px 0 0;font-size:11.5px;color:#7b8494;line-height:1.45;}
+  .badge-min{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;margin-left:4px;}
+  .badge-min.ok{background:#dcf7ea;color:#087443;}
+  .badge-min.no{background:#ffe3df;color:#b42318;}
+
+  /* ---------- footer ---------- */
+  .sitefoot{padding:18px 0 8px;text-align:center;font-size:11.5px;color:#8a93a2;line-height:1.6;}
+  .law{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:rgba(255,255,255,.96);border-top:1px solid var(--line);
+    padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .law p{margin:0 auto;max-width:720px;text-align:center;font-size:11.5px;line-height:1.45;color:#3f4857;font-weight:600;}
+
+  @media (min-width:620px){
+    .grid{grid-template-columns:1fr 1fr;}
+    body{padding-bottom:calc(64px + env(safe-area-inset-bottom));}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="brandline">🛍️ 번호로 바로 찾는 쇼핑 큐레이션</p>
+    <h1>✨ 오늘의 쇼핑꿀템 <span class="amp">&amp;</span> 가성비 계산기</h1>
+    <p class="sub">프로필 링크의 번호(#101~)를 입력하면 바로 그 상품으로! 아래 계산기 3종도 무료예요.</p>
+    <div class="search" role="search">
+      <span class="ico" aria-hidden="true">🔎</span>
+      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+             placeholder="번호·상품명 검색 (예: 101, 핫팩)" aria-label="상품 번호 또는 상품명 검색">
+      <button id="clearQ" class="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+  </div>
+  <nav class="chips" id="chips" aria-label="카테고리 메뉴판">
+    <button class="chip on" type="button" data-cat="all">전체</button>
+    <button class="chip" type="button" data-cat="100">100번대 <small>홈 &amp; 리빙</small></button>
+    <button class="chip" type="button" data-cat="200">200번대 <small>뷰티 &amp; 생활</small></button>
+    <button class="chip" type="button" data-cat="300">300번대 <small>식품 &amp; 음료</small></button>
+    <button class="chip" type="button" data-cat="400">400번대 <small>겨울 &amp; 난방</small></button>
+    <button class="chip" type="button" data-cat="600">600번대 <small>디지털 스토어</small></button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="resultbar">
+    <span class="cnt" id="count" aria-live="polite"></span>
+    <span class="note">※ 가격은 2026-12-15 확인 기준 · 변동될 수 있어요</span>
+  </div>
+
+  <section class="grid" id="productList" aria-label="등록 상품 목록"></section>
+
+  <div class="empty" id="empty">
+    <span class="big" aria-hidden="true">🔍</span>
+    찾는 상품이 없어요.<br>번호(예: 101)나 상품명(예: 핫팩)으로 다시 검색해 보세요.
+    <br><button type="button" id="resetAll">전체 상품 보기</button>
+  </div>
+
+  <section class="calc" id="calc" aria-label="돈 버는 계산기 3종">
+    <h2 class="sec-title">🧮 돈 버는 계산기 3종</h2>
+    <p class="sec-desc">숫자를 바꾸면 결과가 바로바로 바뀌어요. 설치·로그인 없이 무료입니다.</p>
+
+    <div class="tabs" role="tablist" aria-label="계산기 선택">
+      <button class="tab" type="button" role="tab" id="tab-c1" aria-controls="c1" aria-selected="true" data-tab="c1"><span class="em" aria-hidden="true">🛒</span>100g당 가성비</button>
+      <button class="tab" type="button" role="tab" id="tab-c2" aria-controls="c2" aria-selected="false" data-tab="c2"><span class="em" aria-hidden="true">📱</span>통신비 위약금</button>
+      <button class="tab" type="button" role="tab" id="tab-c3" aria-controls="c3" aria-selected="false" data-tab="c3"><span class="em" aria-hidden="true">⏱️</span>부업 시급</button>
+    </div>
+
+    <!-- 계산기 1 -->
+    <div class="panel on" id="c1" role="tabpanel" aria-labelledby="tab-c1">
+      <h3>🛒 100g/단위당 가성비 계산기</h3>
+      <p class="pdesc">두 상품의 가격과 용량을 넣으면 단위당 가격과 얼마나 더 싼지 바로 알려드려요.</p>
+
+      <div class="prodblock">
+        <div class="ptitle"><span class="dotA"></span>A 상품</div>
+        <div class="rows">
+          <div class="field">
+            <label for="aPrice">가격</label>
+            <div class="inp"><input id="aPrice" type="number" inputmode="numeric" min="0" step="10" value="11990" placeholder="0"><span class="suf">원</span></div>
+          </div>
+          <div class="field">
+            <label for="aAmt">용량(수량)</label>
+            <div class="inp"><input id="aAmt" type="number" inputmode="decimal" min="0" step="any" value="3000" placeholder="0"><span class="suf" id="aUnitSuf">g</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prodblock">
+        <div class="ptitle"><span class="dotB"></span>B 상품</div>
+        <div class="rows">
+          <div class="field">
+            <label for="bPrice">가격</label>
+            <div class="inp"><input id="bPrice" type="number" inputmode="numeric" min="0" step="10" value="12900" placeholder="0"><span class="suf">원</span></div>
+          </div>
+          <div class="field">
+            <label for="bAmt">용량(수량)</label>
+            <div class="inp"><input id="bAmt" type="number" inputmode="decimal" min="0" step="any" value="3600" placeholder="0"><span class="suf" id="bUnitSuf">g</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="unitrow">
+        <label for="unit">용량 단위</label>
+        <div class="inp">
+          <select id="unit" aria-label="용량 단위">
+            <option value="g" selected>g (그램)</option>
+            <option value="mL">mL (밀리리터)</option>
+            <option value="개">개 (입·매수)</option>
+            <option value="매">매</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results" id="r1" aria-live="polite"></div>
+      <p class="finenote">※ 단위당 가격 = 가격 ÷ 용량 × 100. 같은 단위로 맞춰 비교하세요. (예: 화장지는 롤 수, 세제는 mL)</p>
+    </div>
+
+    <!-- 계산기 2 -->
+    <div class="panel" id="c2" role="tabpanel" aria-labelledby="tab-c2" hidden>
+      <h3>📱 통신비 위약금 손익 계산기</h3>
+      <p class="pdesc">지금 폰 요금과 위약금, 알뜰폰 요금을 넣으면 갈아타서 본전 뽑는 개월 수와 1·2년 절약액을 알려드려요.</p>
+
+      <div class="rows" style="margin-bottom:10px;">
+        <div class="field">
+          <label for="curFee">현재 월 요금</label>
+          <div class="inp"><input id="curFee" type="number" inputmode="numeric" min="0" step="100" value="55000"><span class="suf">원</span></div>
+        </div>
+        <div class="field">
+          <label for="leftMonths">남은 약정</label>
+          <div class="inp"><input id="leftMonths" type="number" inputmode="numeric" min="0" max="36" step="1" value="12"><span class="suf">개월</span></div>
+        </div>
+        <div class="field">
+          <label for="penalty">위약금 (할인반환금)</label>
+          <div class="inp"><input id="penalty" type="number" inputmode="numeric" min="0" step="1000" value="120000"><span class="suf">원</span></div>
+        </div>
+        <div class="field">
+          <label for="altFee">알뜰폰 월 요금</label>
+          <div class="inp"><input id="altFee" type="number" inputmode="numeric" min="0" step="100" value="33000"><span class="suf">원</span></div>
+        </div>
+      </div>
+
+      <div class="results" id="r2" aria-live="polite"></div>
+      <p class="finenote">※ 위약금을 지금 내고 알뜰폰으로 옮겼을 때의 단순 계산입니다. 실제 위약금·약정 조건은 이동 전 통신사에 확인하세요.</p>
+    </div>
+
+    <!-- 계산기 3 -->
+    <div class="panel" id="c3" role="tabpanel" aria-labelledby="tab-c3" hidden>
+      <h3>⏱️ 부업·알바 시급 계산기</h3>
+      <p class="pdesc">총 수입에서 수수료·비용을 빼고 실제 투입시간(준비·이동 포함)으로 나눠, 진짜 내 시급을 계산해요.</p>
+
+      <div class="rows" style="margin-bottom:10px;">
+        <div class="field">
+          <label for="income">총 수입</label>
+          <div class="inp"><input id="income" type="number" inputmode="numeric" min="0" step="1000" value="300000"><span class="suf">원</span></div>
+        </div>
+        <div class="field">
+          <label for="cost">수수료·비용</label>
+          <div class="inp"><input id="cost" type="number" inputmode="numeric" min="0" step="1000" value="30000"><span class="suf">원</span></div>
+        </div>
+        <div class="field">
+          <label for="hours">투입 시간</label>
+          <div class="inp"><input id="hours" type="number" inputmode="numeric" min="0" step="1" value="20"><span class="suf">시간</span></div>
+        </div>
+        <div class="field">
+          <label for="mins">투입 분</label>
+          <div class="inp"><input id="mins" type="number" inputmode="numeric" min="0" max="59" step="5" value="0"><span class="suf">분</span></div>
+        </div>
+      </div>
+
+      <div class="results" id="r3" aria-live="polite"></div>
+      <p class="finenote">※ 2026년 적용 최저임금은 시간당 10,320원(월 환산 2,156,880원, 고용노동부 고시)입니다. 프리랜서·사업소득은 세금·4대보험을 빼고 비교해 보세요.</p>
+    </div>
+  </section>
+
+  <p class="sitefoot">오늘의 쇼핑꿀템 &amp; 가성비 계산기 · 가격·요금은 변동될 수 있으니 구매 전 상품 페이지에서 꼭 확인하세요.</p>
+</main>
+
+<footer class="law" role="contentinfo">
+  <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= 상품 데이터 ================= */
+  var CAT_NAME = { "100":"홈 & 리빙", "200":"뷰티 & 생활", "300":"식품 & 음료", "400":"겨울 & 난방", "600":"디지털 스토어" };
+  var PRODUCTS = [
+    { no:"101", cat:"100", name:"코멧 순백 라벤더 3겹 롤화장지 30롤", feat:"3겹 도톰한 화장지 · 순백 라벤더 · 30롤 대용량", price:"11,990원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvchkrVHfU", kw:"화장지 휴지 두루마리 롤티슈 생활용품" },
+    { no:"102", cat:"100", name:"다우니 실내건조 섬유유연제 1L×2", feat:"실내건조 프레시클린 · 뭉침 적은 1L 2개 세트", price:"11,800원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvciswqXxk", kw:"섬유유연제 다우니 빨래 세탁 실내건조" },
+    { no:"103", cat:"100", name:"탐사 파워워시 액체세탁세제 2.5L×4", feat:"강력 세정력 · 2.5L 4통 대용량 세트", price:"10,990원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvcjoruxFY", kw:"세탁세제 액체세제 빨래 탐사 대용량" },
+    { no:"201", cat:"200", name:"메디플라워 보니타가든 핸드크림 6종 세트", feat:"보니타가든 향 6가지 · 선물하기 좋은 핸드크림 세트", price:"11,900원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvcnZ6ajQW", kw:"핸드크림 보습 손 선물 세트 뷰티" },
+    { no:"301", cat:"300", name:"맥심 모카골드 커피믹스 220입", feat:"모카골드 마일드 · 220개입 대용량", price:"26,040원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvcl0xiBUa", kw:"커피 믹스 맥심 모카골드 커피믹스 식품 음료" },
+    { no:"302", cat:"300", name:"제주삼다수 2L 12병", feat:"제주 화산암반수 · 2L 12병 묶음 생수", price:"12,980원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvcksjQIii", kw:"생수 삼다수 물 2L 미네랄 음료" },
+    { no:"401", cat:"400", name:"해피데이 포켓 핫팩 150g 50개", feat:"150g 대용량 포켓 핫팩 50개 · 겨울 필수템", price:"23,800원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvcmRRRCxg", kw:"핫팩 손난로 포켓 난방 겨울 보온" },
+    { no:"402", cat:"400", name:"한일의료기 탄소열선 전기요 1인용", feat:"탄소열선 HL-D205 M · 1인용 전기요", price:"27,900원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvcoZ7weWW", kw:"전기요 전기장판 온열 난방 겨울 탄소열선" },
+    { no:"601", cat:"600", name:"캡컷 템플릿·스티커 스토어 (Ko-fi)", feat:"캡컷 템플릿 · 이모티콘 스티커 · 디지털 에셋", price:"디지털", kind:"store", btn:"스토어 보기", url:"https://ko-fi.com/aiyeonggi", kw:"캡컷 capcut 템플릿 스티커 에셋 ko-fi 코피 디지털" },
+    { no:"602", cat:"600", name:"디지털 에셋 스토어 (Gumroad)", feat:"숏폼 템플릿 · 디지털 번들 · 콘텐츠 키트", price:"디지털", kind:"store", btn:"스토어 보기", url:"https://aiyeonggi.gumroad.com", kw:"gumroad 검럼로드 디지털 에셋 템플릿 번들 숏폼" }
+  ];
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+
+  /* ================= 목록 렌더 / 필터 ================= */
+  var state = { cat:"all", q:"" };
+  var listEl = document.getElementById("productList");
+  var emptyEl = document.getElementById("empty");
+  var countEl = document.getElementById("count");
+  var qEl = document.getElementById("q");
+  var clearQEl = document.getElementById("clearQ");
+
+  function cardHTML(p){
+    return '<article class="card" data-no="' + p.no + '">' +
+      '<div class="card-top">' +
+        '<span class="badge c' + p.cat + '">#' + esc(p.no) + '</span>' +
+        '<span class="cattag">' + esc(CAT_NAME[p.cat] || "") + '</span>' +
+        '<span class="price">' + esc(p.price) + '</span>' +
+      '</div>' +
+      '<h3>' + esc(p.name) + '</h3>' +
+      '<p class="feat">' + esc(p.feat) + '</p>' +
+      '<a class="go' + (p.kind === "store" ? " store" : "") + '" href="' + esc(p.url) + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(p.name + " " + p.btn) + '">' +
+        esc(p.btn) + ' <span class="arrow" aria-hidden="true">→</span>' +
+      '</a>' +
+    '</article>';
+  }
+
+  function matches(p){
+    if (state.cat !== "all" && p.cat !== state.cat) return false;
+    var q = state.q.trim().toLowerCase().replace(/^#/, "").replace(/\s+/g, "");
+    if (!q) return true;
+    var hay = (p.no + p.name + p.feat + (CAT_NAME[p.cat] || "") + p.kw).toLowerCase().replace(/\s+/g, "");
+    return hay.indexOf(q) !== -1;
+  }
+
+  function render(){
+    var list = PRODUCTS.filter(matches);
+    listEl.innerHTML = list.map(cardHTML).join("");
+    countEl.innerHTML = (state.cat === "all" && !state.q.trim())
+      ? '전체 <b>' + list.length + '</b>개 상품'
+      : '찾은 상품 <b>' + list.length + '</b>개';
+    emptyEl.classList.toggle("on", list.length === 0);
+    listEl.style.display = list.length ? "" : "none";
+    clearQEl.hidden = !qEl.value;
+  }
+
+  qEl.addEventListener("input", function(){ state.q = qEl.value; render(); });
+  clearQEl.addEventListener("click", function(){ qEl.value = ""; state.q = ""; render(); qEl.focus(); });
+
+  document.getElementById("chips").addEventListener("click", function(e){
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    state.cat = b.getAttribute("data-cat");
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){ c.classList.toggle("on", c === b); });
+    render();
+  });
+
+  document.getElementById("resetAll").addEventListener("click", function(){
+    state.cat = "all"; state.q = ""; qEl.value = "";
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){ c.classList.toggle("on", c.getAttribute("data-cat") === "all"); });
+    render();
+  });
+
+  /* ================= 탭 ================= */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function selectTab(id){
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-tab") === id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      var panel = document.getElementById(t.getAttribute("data-tab"));
+      panel.classList.toggle("on", on);
+      if (on) panel.removeAttribute("hidden"); else panel.setAttribute("hidden", "");
+    });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ selectTab(t.getAttribute("data-tab")); });
+  });
+
+  /* ================= 공통 유틸 ================= */
+  function num(id){
+    var v = parseFloat(String(document.getElementById(id).value).replace(/,/g, ""));
+    return isFinite(v) ? v : NaN;
+  }
+  function won(n){
+    var r = Math.round(n);
+    var s = Math.abs(r).toLocaleString("ko-KR");
+    return (r < 0 ? "-" : "") + s + "원";
+  }
+  function dec(n, d){
+    return Number(n).toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function raw(el){ return el.replace(/</g, "&lt;"); }
+
+  /* ================= 계산기 1: 단위당 가성비 ================= */
+  var UNIT_LABEL = { g:"g", mL:"mL", "개":"개", "매":"매" };
+  function calc1(){
+    var ap = num("aPrice"), aa = num("aAmt"), bp = num("bPrice"), ba = num("bAmt");
+    var unit = document.getElementById("unit").value;
+    document.getElementById("aUnitSuf").textContent = unit;
+    document.getElementById("bUnitSuf").textContent = unit;
+    var out = document.getElementById("r1");
+    if (!(ap > 0 && aa > 0 && bp > 0 && ba > 0)) {
+      out.innerHTML = '<div class="verdict plain">가격과 용량을 모두 입력하면 단위당 가격을 비교해 드려요.</div>';
+      return;
+    }
+    var a100 = ap / aa * 100, b100 = bp / ba * 100;
+    var a1 = ap / aa, b1 = bp / ba;
+    var label = "100" + UNIT_LABEL[unit] + "당";
+    var html = '' +
+      '<div class="res-row"><span class="k">A 상품 · ' + label + '</span><span class="v">' + dec(a100, 1) + '원</span></div>' +
+      '<div class="res-row"><span class="k">B 상품 · ' + label + '</span><span class="v">' + dec(b100, 1) + '원</span></div>' +
+      '<div class="res-row"><span class="k">1' + UNIT_LABEL[unit] + '당</span><span class="v">A ' + dec(a1, 2) + '원 · B ' + dec(b1, 2) + '원</span></div>';
+    var diff = Math.abs(a100 - b100);
+    if (diff < 0.05) {
+      html += '<div class="verdict plain">두 상품의 단위당 가격이 사실상 같아요.</div>';
+    } else {
+      var cheap = a100 < b100 ? "A" : "B";
+      var exp = Math.max(a100, b100);
+      var pct = diff / exp * 100;
+      html += '<div class="verdict">🏆 ' + cheap + ' 상품이 ' + dec(pct, 1) + '% 더 저렴해요' +
+              '<span class="vs">' + label + ' <b>' + dec(diff, 1) + '원</b> 차이 · 10개 사면 ' + won(diff * 10) + ' 아껴요</span></div>';
+    }
+    out.innerHTML = html;
+  }
+
+  /* ================= 계산기 2: 통신비 위약금 손익 ================= */
+  function calc2(){
+    var cur = num("curFee"), months = num("leftMonths"), pen = num("penalty"), alt = num("altFee");
+    var out = document.getElementById("r2");
+    if (!(cur > 0 && alt > 0 && months >= 0 && pen >= 0)) {
+      out.innerHTML = '<div class="verdict plain">현재 요금·남은 약정·위약금·알뜰폰 요금을 입력하면 손익분기를 계산해 드려요.</div>';
+      return;
+    }
+    var saving = cur - alt;
+    if (saving <= 0) {
+      out.innerHTML = '<div class="verdict warn">알뜰폰 요금이 지금 요금과 같거나 더 비싸요. 월 절약액이 없으면 갈아타도 이득이 없어요.</div>';
+      return;
+    }
+    var bep = pen <= 0 ? 0 : Math.ceil(pen / saving);
+    var inTerm = saving * months - pen;
+    var y1 = saving * 12 - pen;
+    var y2 = saving * 24 - pen;
+    var html = '' +
+      '<div class="res-row"><span class="k">한 달에 아끼는 돈</span><span class="v pos">' + won(saving) + '</span></div>' +
+      '<div class="res-row"><span class="k">손익분기 (위약금 회수)</span><span class="v">' + (bep === 0 ? "위약금 0원 · 바로 이득" : bep + "개월") + '</span></div>' +
+      '<div class="res-row"><span class="k">남은 약정 ' + Math.round(months) + '개월 동안의 순이익</span><span class="v ' + (inTerm >= 0 ? "pos" : "neg") + '">' + won(inTerm) + '</span></div>' +
+      '<div class="res-row"><span class="k">1년 절약액 (위약금 차감)</span><span class="v ' + (y1 >= 0 ? "pos" : "neg") + '">' + won(y1) + '</span></div>' +
+      '<div class="res-row"><span class="k">2년 절약액 (위약금 차감)</span><span class="v ' + (y2 >= 0 ? "pos" : "neg") + '">' + won(y2) + '</span></div>' +
+      '<div class="bigres"><div class="lab">지금 갈아타면 본전까지</div><div class="val">' + (bep === 0 ? "0" : bep) + '<small>개월</small></div><div class="sub">' + (bep === 0 ? "위약금이 없어 바로 이득이에요" : "위약금 " + won(pen) + " ÷ 월 절약 " + won(saving)) + '</div></div>';
+
+    if (bep <= months) {
+      html += '<div class="verdict">✅ 지금 갈아타도 좋아요 — 남은 약정 ' + Math.round(months) + '개월 안에 위약금을 뽑고 ' + won(inTerm) + ' 이득이에요.</div>';
+    } else {
+      html += '<div class="verdict warn">⏳ 남은 약정이 ' + Math.round(months) + '개월뿐이라, 지금 옮기면 위약금을 다 못 뽑아요. 약정이 끝난 뒤 위약금 없이 옮기는 게 유리해요.<span class="vs">약정 종료 후 이동 시 1년 절약 ' + won(saving * 12) + ' · 2년 절약 ' + won(saving * 24) + '</span></div>';
+    }
+    out.innerHTML = html;
+  }
+
+  /* ================= 계산기 3: 부업·알바 시급 ================= */
+  var MIN_WAGE_2026 = 10320;
+  function calc3(){
+    var inc = num("income"), cost = num("cost"), h = num("hours"), m = num("mins");
+    var out = document.getElementById("r3");
+    if (!(inc > 0) || !(h >= 0) || !(m >= 0)) {
+      out.innerHTML = '<div class="verdict plain">총 수입과 실제 투입 시간을 입력하면 실수령 시급을 계산해 드려요.</div>';
+      return;
+    }
+    var totalH = h + m / 60;
+    if (totalH <= 0) {
+      out.innerHTML = '<div class="verdict plain">투입 시간을 1분 이상 입력해 주세요.</div>';
+      return;
+    }
+    var net = inc - cost;
+    var wage = net / totalH;
+    var ratio = wage / MIN_WAGE_2026 * 100;
+    var gap = wage - MIN_WAGE_2026;
+    var ok = gap >= 0;
+    var html = '' +
+      '<div class="bigres"><div class="lab">내 실수령 시급</div><div class="val">' + dec(wage, 0) + '<small>원</small></div><div class="sub">실수령 ' + won(net) + ' ÷ ' + dec(totalH, 1) + '시간</div></div>' +
+      '<div class="res-row" style="margin-top:10px;"><span class="k">총 수입 − 수수료·비용</span><span class="v">' + won(inc) + ' − ' + won(cost) + ' = ' + won(net) + '</span></div>' +
+      '<div class="res-row"><span class="k">실제 투입시간</span><span class="v">' + dec(totalH, 1) + '시간</span></div>' +
+      '<div class="res-row"><span class="k">2026년 최저임금</span><span class="v">' + won(MIN_WAGE_2026) + ' / 시간</span></div>' +
+      '<div class="res-row"><span class="k">최저임금 대비</span><span class="v">' + dec(ratio, 1) + '% <span class="badge-min ' + (ok ? "ok" : "no") + '">' + (ok ? "+" : "") + won(gap) + '</span></span></div>';
+    if (ok) {
+      html += '<div class="verdict">👍 최저임금보다 시간당 ' + won(gap) + ' 더 받고 있어요. (최저임금의 ' + dec(ratio, 0) + '%)</div>';
+    } else {
+      html += '<div class="verdict warn">⚠️ 최저임금보다 시간당 ' + won(-gap) + ' 적어요. 비용·투입시간을 다시 점검해 보세요.</div>';
+    }
+    out.innerHTML = html;
+  }
+
+  /* ================= 입력 이벤트 바인딩 ================= */
+  ["aPrice","aAmt","bPrice","bAmt","unit"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", calc1);
+    document.getElementById(id).addEventListener("change", calc1);
+  });
+  ["curFee","leftMonths","penalty","altFee"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", calc2);
+  });
+  ["income","cost","hours","mins"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", calc3);
+  });
+
+  /* ================= 시작 ================= */
+  render();
+  calc1(); calc2(); calc3();
+})();
+</script>
+</body>
+</html>

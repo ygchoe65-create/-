@@ -3,609 +3,231 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fff7f2">
-<meta name="description" content="번호로 찾는 오늘의 쇼핑꿀템 10선과 100g 단위당 가성비·통신비 위약금·부업 시급 계산기 3종을 한 화면에서 무료로 계산해 보세요.">
-<title>✨ 오늘의 쇼핑꿀템 & 가성비 계산기</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="쿠팡 파트너스 인기 상품 186개 전체 목록 — 사진·가격을 보고 구매하기를 누르면 쿠팡으로 이동합니다.">
+<meta property="og:title" content="🛒 쿠팡 인기상품 전체 목록 (186개)">
+<meta property="og:description" content="쿠팡 파트너스 인기 상품 186개 · 사진·가격·구매 링크를 한 페이지에서">
+<meta property="og:type" content="website">
+<title>🛒 쿠팡 인기상품 전체 목록 (186개)</title>
 <style>
-  :root{
-    --bg:#f6f8fb;
-    --card:#ffffff;
-    --ink:#19202e;
-    --muted:#5d6675;
-    --line:#e5e9f0;
-    --brand:#ff5a2c;
-    --brand-soft:#fff1ea;
-    --brand-ink:#c93d12;
-    --teal:#0e9f8a;
-    --teal-soft:#e6f7f3;
-    --blue:#2f6fed;
-    --blue-soft:#eaf1ff;
-    --violet:#7a4ddb;
-    --violet-soft:#f1ebff;
-    --amber:#b26a00;
-    --amber-soft:#fff4d9;
-    --radius:16px;
-    --shadow:0 2px 10px rgba(25,32,46,.06), 0 1px 2px rgba(25,32,46,.04);
-  }
-  *{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
-    font-size:15px;
-    line-height:1.5;
-    padding-bottom:calc(78px + env(safe-area-inset-bottom));
-    word-break:keep-all;
-    overflow-wrap:anywhere;
-  }
-  a{color:inherit;}
-  button,input,select{font:inherit;color:inherit;}
-  .wrap{max-width:760px;margin:0 auto;padding:0 16px;}
+:root{
+  --ground:#F6F7F9; --card:#FFFFFF; --fill:#F1F3F5;
+  --text:#111214; --quiet:#5F6670; --faint:#8E959E;
+  --key:#111214; --on-key:#FFFFFF;
+  --line:#E4E7EB; --accent:#E8452A; --notice-bg:#FFF4E5; --notice-text:#7A4500;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ground:#0F1114; --card:#1A1D22; --fill:rgb(255 255 255 / .08);
+    --text:#F3F4F6; --quiet:#B4BAC4; --faint:#7E8590;
+    --key:#F3F4F6; --on-key:#111214;
+    --line:#2A2E36; --accent:#FF6B4A; --notice-bg:#33240C; --notice-text:#FFD79A; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--ground); color:var(--text);
+  font-family:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent; font-size:15px; line-height:1.4;}
+a{color:inherit}
+.wrap{max-width:680px; margin:0 auto; padding:0 12px calc(90px + env(safe-area-inset-bottom))}
 
-  /* ---------- header ---------- */
-  .top{
-    position:sticky;top:0;z-index:20;
-    background:linear-gradient(180deg,#fff7f2 0%,#fffdfb 70%,rgba(255,253,251,.96) 100%);
-    border-bottom:1px solid var(--line);
-    padding-top:14px;
-  }
-  .brandline{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--brand-ink);letter-spacing:.02em;margin:0 0 2px;}
-  h1{
-    font-size:clamp(19px,5.4vw,25px);
-    line-height:1.25;
-    margin:0 0 4px;
-    letter-spacing:-.02em;
-    font-weight:800;
-  }
-  h1 .amp{color:var(--brand);}
-  .sub{margin:0 0 10px;font-size:12.5px;color:var(--muted);}
-  .search{
-    display:flex;align-items:center;gap:8px;
-    background:#fff;border:1.5px solid #ffd2c2;border-radius:14px;
-    padding:0 10px;margin-bottom:10px;
-    box-shadow:0 2px 8px rgba(255,90,44,.08);
-  }
-  .search:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,90,44,.15);}
-  .search .ico{font-size:16px;line-height:1;flex:none;}
-  .search input{
-    flex:1;min-width:0;border:0;outline:0;background:transparent;
-    height:46px;font-size:16px;padding:0;
-  }
-  .search input::placeholder{color:#98a1b0;}
-  .search input::-webkit-search-cancel-button{display:none;}
-  .search .clr{
-    flex:none;border:0;background:#eef1f5;color:#4b5563;border-radius:50%;
-    width:28px;height:28px;font-size:12px;line-height:1;cursor:pointer;
-  }
-  .chips{
-    display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch;
-  }
-  .chips::-webkit-scrollbar{display:none;}
-  .chip{
-    flex:none;border:1px solid var(--line);background:#fff;color:#374151;
-    border-radius:999px;padding:0 14px;height:40px;font-size:13.5px;font-weight:600;
-    cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s,color .12s;
-  }
-  .chip:active{transform:scale(.98);}
-  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink);}
-  .chip small{font-weight:600;opacity:.75;margin-left:3px;}
+/* 최상단 공정위 대가성 고지 */
+.notice{background:var(--notice-bg); color:var(--notice-text); font-size:12.5px; line-height:1.45;
+  padding:10px 14px; text-align:center; font-weight:600; border-bottom:1px solid var(--line)}
+.notice b{font-weight:800}
 
-  /* ---------- result bar ---------- */
-  main{padding-top:12px;}
-  .resultbar{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:2px 0 10px;flex-wrap:wrap;}
-  .resultbar .cnt{font-size:13px;font-weight:700;color:#374151;}
-  .resultbar .cnt b{color:var(--brand-ink);}
-  .resultbar .note{font-size:11.5px;color:var(--muted);}
+header{padding:16px 2px 2px}
+h1{font-size:23px; line-height:1.2; letter-spacing:-.02em; margin:0 0 4px; font-weight:800; text-wrap:balance}
+.sub{margin:0 0 12px; color:var(--quiet); font-size:13px}
+.searchbox{position:relative}
+.searchbox input{width:100%; height:48px; border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--text);
+  font:inherit; font-size:15px; padding:0 42px 0 14px; outline:none; appearance:none}
+.searchbox input:focus{box-shadow:0 0 0 2px var(--key); border-color:transparent}
+.searchbox input::placeholder{color:var(--faint)}
+.searchbox svg{position:absolute; right:13px; top:14px; width:20px; height:20px; color:var(--quiet); pointer-events:none}
 
-  /* ---------- product cards ---------- */
-  .grid{display:grid;grid-template-columns:1fr;gap:12px;}
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:14px 14px 12px;box-shadow:var(--shadow);
-    display:flex;flex-direction:column;gap:6px;
-  }
-  .card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-  .badge{
-    display:inline-flex;align-items:center;justify-content:center;
-    background:var(--brand);color:#fff;font-weight:800;font-size:13.5px;
-    border-radius:9px;padding:3px 8px;letter-spacing:.01em;min-width:48px;
-  }
-  .badge.c200{background:#e0457b;}
-  .badge.c300{background:var(--teal);}
-  .badge.c400{background:var(--blue);}
-  .badge.c600{background:var(--violet);}
-  .cattag{font-size:11.5px;font-weight:700;color:var(--muted);background:#f1f4f8;border-radius:7px;padding:2px 7px;}
-  .price{margin-left:auto;font-size:12.5px;font-weight:700;color:#374151;white-space:nowrap;}
-  .card h3{margin:2px 0 0;font-size:16px;line-height:1.35;letter-spacing:-.01em;font-weight:700;}
-  .feat{margin:0;font-size:13px;color:var(--muted);}
-  .go{
-    margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;
-    min-height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand-ink);
-    font-weight:800;font-size:14.5px;text-decoration:none;border:1px solid #ffd7c9;
-    transition:background .12s;
-  }
-  .go:active{background:#ffe2d6;}
-  .go.store{background:var(--violet-soft);color:#5b34b5;border-color:#ddd0fb;}
-  .go .arrow{font-weight:800;}
+.chips{display:flex; gap:7px; overflow-x:auto; padding:12px 0 2px; margin:0 -2px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--text);
+  font:inherit; font-size:13px; font-weight:600; padding:0 13px; min-height:42px; height:42px;
+  display:inline-flex; align-items:center; gap:5px; cursor:pointer}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--key); color:var(--on-key); border-color:var(--key)}
+.chip .n{font-size:12px; opacity:.62; font-weight:600}
 
-  .empty{
-    display:none;text-align:center;padding:36px 16px;background:#fff;border:1px dashed #cfd6e0;border-radius:var(--radius);color:var(--muted);
-  }
-  .empty.on{display:block;}
-  .empty .big{font-size:30px;display:block;margin-bottom:6px;}
-  .empty button{margin-top:12px;border:0;background:var(--ink);color:#fff;border-radius:10px;height:42px;padding:0 18px;font-weight:700;cursor:pointer;}
+.bar{display:flex; align-items:center; gap:8px; margin:12px 2px 8px}
+.bar .cnt{font-size:13px; color:var(--quiet); font-weight:700}
 
-  /* ---------- calculators ---------- */
-  .calc{margin-top:26px;}
-  .sec-title{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:19px;letter-spacing:-.02em;font-weight:800;}
-  .sec-desc{margin:0 0 12px;font-size:12.5px;color:var(--muted);}
-  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#e9edf3;padding:5px;border-radius:14px;margin-bottom:12px;}
-  .tab{
-    border:0;background:transparent;border-radius:10px;min-height:44px;padding:4px 2px;
-    font-size:13px;font-weight:700;color:#4b5563;cursor:pointer;line-height:1.25;
-  }
-  .tab .em{display:block;font-size:16px;line-height:1.2;}
-  .tab[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(25,32,46,.12);}
-  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;display:none;}
-  .panel.on{display:block;}
-  .panel h3{margin:0 0 2px;font-size:16.5px;font-weight:800;letter-spacing:-.01em;}
-  .panel .pdesc{margin:0 0 12px;font-size:12.5px;color:var(--muted);}
-
-  .field{display:flex;flex-direction:column;gap:4px;min-width:0;}
-  .field label{font-size:12px;font-weight:700;color:#4b5563;}
-  .inp{
-    display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:12px;background:#fbfcfe;padding:0 10px;
-  }
-  .inp:focus-within{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(255,90,44,.12);}
-  .inp input, .inp select{
-    border:0;outline:0;background:transparent;height:44px;font-size:16px;font-weight:700;width:100%;min-width:0;padding:0;
-  }
-  .inp .suf{flex:none;font-size:12.5px;font-weight:700;color:var(--muted);}
-  .inp input[type=number]{-moz-appearance:textfield;appearance:textfield;}
-  .inp input[type=number]::-webkit-outer-spin-button,
-  .inp input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
-  .rows{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .prodblock{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfcfe;margin-bottom:10px;}
-  .prodblock .ptitle{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;margin-bottom:8px;}
-  .dotA,.dotB{width:10px;height:10px;border-radius:50%;display:inline-block;}
-  .dotA{background:var(--brand);}
-  .dotB{background:var(--blue);}
-  .unitrow{display:flex;align-items:center;gap:8px;margin:2px 0 10px;}
-  .unitrow label{font-size:12px;font-weight:700;color:#4b5563;flex:none;}
-  .unitrow .inp{flex:1;max-width:150px;}
-  .unitrow select{height:40px;font-size:14px;}
-
-  .results{margin-top:14px;border-radius:14px;background:#f7f9fc;border:1px solid var(--line);padding:12px;}
-  .res-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;font-size:13.5px;}
-  .res-row + .res-row{border-top:1px dashed #e1e6ee;}
-  .res-row .k{color:var(--muted);font-weight:600;}
-  .res-row .v{font-weight:800;text-align:right;}
-  .res-row .v.neg{color:#d92d20;}
-  .res-row .v.pos{color:#087443;}
-  .verdict{
-    margin-top:10px;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:800;line-height:1.4;
-    background:var(--teal-soft);color:#075e51;border:1px solid #bfeae1;
-  }
-  .verdict.warn{background:#fff1ee;color:#b42318;border-color:#ffd0c7;}
-  .verdict.plain{background:#eef1f5;color:#374151;border-color:#dde2ea;}
-  .verdict .vs{display:block;font-size:12.5px;font-weight:600;margin-top:2px;opacity:.9;}
-  .bigres{
-    text-align:center;border-radius:14px;padding:14px 10px 12px;margin-top:12px;
-    background:linear-gradient(135deg,#fff3ec,#eaf7f4);border:1px solid #ffe0d2;
-  }
-  .bigres .lab{font-size:12px;font-weight:700;color:var(--muted);}
-  .bigres .val{font-size:28px;font-weight:900;letter-spacing:-.02em;color:var(--brand-ink);line-height:1.2;margin-top:2px;}
-  .bigres .val small{font-size:15px;font-weight:800;margin-left:2px;}
-  .bigres .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
-  .finenote{margin:10px 0 0;font-size:11.5px;color:#7b8494;line-height:1.45;}
-  .badge-min{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;margin-left:4px;}
-  .badge-min.ok{background:#dcf7ea;color:#087443;}
-  .badge-min.no{background:#ffe3df;color:#b42318;}
-
-  /* ---------- footer ---------- */
-  .sitefoot{padding:18px 0 8px;text-align:center;font-size:11.5px;color:#8a93a2;line-height:1.6;}
-  .law{
-    position:fixed;left:0;right:0;bottom:0;z-index:30;
-    background:rgba(255,255,255,.96);border-top:1px solid var(--line);
-    padding:9px 14px calc(9px + env(safe-area-inset-bottom));
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  }
-  .law p{margin:0 auto;max-width:720px;text-align:center;font-size:11.5px;line-height:1.45;color:#3f4857;font-weight:600;}
-
-  @media (min-width:620px){
-    .grid{grid-template-columns:1fr 1fr;}
-    body{padding-bottom:calc(64px + env(safe-area-inset-bottom));}
-  }
+ul.list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+li.item{display:grid; grid-template-columns:64px minmax(0,1fr) auto; column-gap:11px; align-items:center;
+  background:var(--card); border-radius:18px; padding:10px 10px 10px 8px; min-height:86px; position:relative}
+.no{position:absolute; left:6px; top:6px; z-index:1; background:var(--key); color:var(--on-key);
+  font-size:10.5px; font-weight:800; line-height:1; padding:4px 6px; border-radius:7px; letter-spacing:.01em}
+.thumb{display:block; width:64px; height:64px; border-radius:12px; background-color:var(--fill);
+  background-repeat:no-repeat; background-size:1000% 1000%; background-position:0 0}
+.thumbwrap{width:64px; height:64px; position:relative}
+.thumbph{display:none; position:absolute; inset:0; border-radius:12px; background:var(--fill); color:var(--faint);
+  align-items:center; justify-content:center; font-size:22px}
+.thumbwrap.noimg .thumb{display:none}
+.thumbwrap.noimg .thumbph{display:flex}
+.body{min-width:0}
+.nm{font-size:14px; font-weight:700; line-height:1.33; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.meta{margin:3px 0 0; display:flex; flex-wrap:wrap; gap:3px 8px; font-size:11.5px; color:var(--quiet)}
+.cat{display:inline-flex; align-items:center; gap:4px; font-weight:600}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--c, #888); display:inline-block}
+.price{margin:3px 0 0; font-size:15px; font-weight:800; color:var(--text)}
+.price s{color:var(--faint); font-weight:500; font-size:12px; margin-left:5px}
+.price.none{font-size:12px; font-weight:600; color:var(--quiet)}
+.buy{display:inline-flex; align-items:center; justify-content:center; min-width:74px; min-height:46px;
+  border-radius:12px; background:var(--accent); color:#fff; font-size:13.5px; font-weight:800;
+  text-decoration:none; padding:0 12px; white-space:nowrap}
+.buy:active{transform:scale(.96)}
+.empty{padding:28px 8px; text-align:center; color:var(--quiet); font-size:14px}
+.more{display:flex; justify-content:center; padding:14px 0 4px}
+.more button{border:1px solid var(--line); background:var(--card); color:var(--text); font:inherit; font-weight:700;
+  font-size:13.5px; min-height:46px; padding:0 18px; border-radius:999px; cursor:pointer}
+.sentinel{height:1px}
+.foot{margin:18px 2px 0; font-size:12px; color:var(--quiet); line-height:1.55}
+.top{position:fixed; right:14px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:10;
+  width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--text);
+  font-size:18px; box-shadow:0 4px 16px rgb(0 0 0 / .18); cursor:pointer; display:none}
+.top.on{display:block}
+@media (min-width:600px){
+  .wrap{padding:0 20px 90px}
+  ul.list{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  li.item{min-height:92px}
+}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <p class="brandline">🛍️ 번호로 바로 찾는 쇼핑 큐레이션</p>
-    <h1>✨ 오늘의 쇼핑꿀템 <span class="amp">&amp;</span> 가성비 계산기</h1>
-    <p class="sub">프로필 링크의 번호(#101~)를 입력하면 바로 그 상품으로! 아래 계산기 3종도 무료예요.</p>
-    <div class="search" role="search">
-      <span class="ico" aria-hidden="true">🔎</span>
-      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
-             placeholder="번호·상품명 검색 (예: 101, 핫팩)" aria-label="상품 번호 또는 상품명 검색">
-      <button id="clearQ" class="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
+<div class="notice" role="note"><b>[광고]</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+<div class="wrap">
+  <header>
+    <h1>🛒 쿠팡 인기상품 전체 목록</h1>
+    <p class="sub">쿠팡 파트너스 인기 상품 <b>186개</b> · 사진·가격을 보고 <b>구매하기</b>를 누르면 쿠팡으로 바로 이동해요</p>
+    <div class="searchbox">
+      <input id="q" type="search" inputmode="search" placeholder="번호·상품명 검색 (예: 7, 물티슈, 생수)" autocomplete="off" aria-label="상품 검색">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
     </div>
-  </div>
-  <nav class="chips" id="chips" aria-label="카테고리 메뉴판">
-    <button class="chip on" type="button" data-cat="all">전체</button>
-    <button class="chip" type="button" data-cat="100">100번대 <small>홈 &amp; 리빙</small></button>
-    <button class="chip" type="button" data-cat="200">200번대 <small>뷰티 &amp; 생활</small></button>
-    <button class="chip" type="button" data-cat="300">300번대 <small>식품 &amp; 음료</small></button>
-    <button class="chip" type="button" data-cat="400">400번대 <small>겨울 &amp; 난방</small></button>
-    <button class="chip" type="button" data-cat="600">600번대 <small>디지털 스토어</small></button>
-  </nav>
-</header>
-
-<main class="wrap">
-  <div class="resultbar">
-    <span class="cnt" id="count" aria-live="polite"></span>
-    <span class="note">※ 가격은 2026-12-15 확인 기준 · 변동될 수 있어요</span>
-  </div>
-
-  <section class="grid" id="productList" aria-label="등록 상품 목록"></section>
-
-  <div class="empty" id="empty">
-    <span class="big" aria-hidden="true">🔍</span>
-    찾는 상품이 없어요.<br>번호(예: 101)나 상품명(예: 핫팩)으로 다시 검색해 보세요.
-    <br><button type="button" id="resetAll">전체 상품 보기</button>
-  </div>
-
-  <section class="calc" id="calc" aria-label="돈 버는 계산기 3종">
-    <h2 class="sec-title">🧮 돈 버는 계산기 3종</h2>
-    <p class="sec-desc">숫자를 바꾸면 결과가 바로바로 바뀌어요. 설치·로그인 없이 무료입니다.</p>
-
-    <div class="tabs" role="tablist" aria-label="계산기 선택">
-      <button class="tab" type="button" role="tab" id="tab-c1" aria-controls="c1" aria-selected="true" data-tab="c1"><span class="em" aria-hidden="true">🛒</span>100g당 가성비</button>
-      <button class="tab" type="button" role="tab" id="tab-c2" aria-controls="c2" aria-selected="false" data-tab="c2"><span class="em" aria-hidden="true">📱</span>통신비 위약금</button>
-      <button class="tab" type="button" role="tab" id="tab-c3" aria-controls="c3" aria-selected="false" data-tab="c3"><span class="em" aria-hidden="true">⏱️</span>부업 시급</button>
-    </div>
-
-    <!-- 계산기 1 -->
-    <div class="panel on" id="c1" role="tabpanel" aria-labelledby="tab-c1">
-      <h3>🛒 100g/단위당 가성비 계산기</h3>
-      <p class="pdesc">두 상품의 가격과 용량을 넣으면 단위당 가격과 얼마나 더 싼지 바로 알려드려요.</p>
-
-      <div class="prodblock">
-        <div class="ptitle"><span class="dotA"></span>A 상품</div>
-        <div class="rows">
-          <div class="field">
-            <label for="aPrice">가격</label>
-            <div class="inp"><input id="aPrice" type="number" inputmode="numeric" min="0" step="10" value="11990" placeholder="0"><span class="suf">원</span></div>
-          </div>
-          <div class="field">
-            <label for="aAmt">용량(수량)</label>
-            <div class="inp"><input id="aAmt" type="number" inputmode="decimal" min="0" step="any" value="3000" placeholder="0"><span class="suf" id="aUnitSuf">g</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="prodblock">
-        <div class="ptitle"><span class="dotB"></span>B 상품</div>
-        <div class="rows">
-          <div class="field">
-            <label for="bPrice">가격</label>
-            <div class="inp"><input id="bPrice" type="number" inputmode="numeric" min="0" step="10" value="12900" placeholder="0"><span class="suf">원</span></div>
-          </div>
-          <div class="field">
-            <label for="bAmt">용량(수량)</label>
-            <div class="inp"><input id="bAmt" type="number" inputmode="decimal" min="0" step="any" value="3600" placeholder="0"><span class="suf" id="bUnitSuf">g</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="unitrow">
-        <label for="unit">용량 단위</label>
-        <div class="inp">
-          <select id="unit" aria-label="용량 단위">
-            <option value="g" selected>g (그램)</option>
-            <option value="mL">mL (밀리리터)</option>
-            <option value="개">개 (입·매수)</option>
-            <option value="매">매</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="results" id="r1" aria-live="polite"></div>
-      <p class="finenote">※ 단위당 가격 = 가격 ÷ 용량 × 100. 같은 단위로 맞춰 비교하세요. (예: 화장지는 롤 수, 세제는 mL)</p>
-    </div>
-
-    <!-- 계산기 2 -->
-    <div class="panel" id="c2" role="tabpanel" aria-labelledby="tab-c2" hidden>
-      <h3>📱 통신비 위약금 손익 계산기</h3>
-      <p class="pdesc">지금 폰 요금과 위약금, 알뜰폰 요금을 넣으면 갈아타서 본전 뽑는 개월 수와 1·2년 절약액을 알려드려요.</p>
-
-      <div class="rows" style="margin-bottom:10px;">
-        <div class="field">
-          <label for="curFee">현재 월 요금</label>
-          <div class="inp"><input id="curFee" type="number" inputmode="numeric" min="0" step="100" value="55000"><span class="suf">원</span></div>
-        </div>
-        <div class="field">
-          <label for="leftMonths">남은 약정</label>
-          <div class="inp"><input id="leftMonths" type="number" inputmode="numeric" min="0" max="36" step="1" value="12"><span class="suf">개월</span></div>
-        </div>
-        <div class="field">
-          <label for="penalty">위약금 (할인반환금)</label>
-          <div class="inp"><input id="penalty" type="number" inputmode="numeric" min="0" step="1000" value="120000"><span class="suf">원</span></div>
-        </div>
-        <div class="field">
-          <label for="altFee">알뜰폰 월 요금</label>
-          <div class="inp"><input id="altFee" type="number" inputmode="numeric" min="0" step="100" value="33000"><span class="suf">원</span></div>
-        </div>
-      </div>
-
-      <div class="results" id="r2" aria-live="polite"></div>
-      <p class="finenote">※ 위약금을 지금 내고 알뜰폰으로 옮겼을 때의 단순 계산입니다. 실제 위약금·약정 조건은 이동 전 통신사에 확인하세요.</p>
-    </div>
-
-    <!-- 계산기 3 -->
-    <div class="panel" id="c3" role="tabpanel" aria-labelledby="tab-c3" hidden>
-      <h3>⏱️ 부업·알바 시급 계산기</h3>
-      <p class="pdesc">총 수입에서 수수료·비용을 빼고 실제 투입시간(준비·이동 포함)으로 나눠, 진짜 내 시급을 계산해요.</p>
-
-      <div class="rows" style="margin-bottom:10px;">
-        <div class="field">
-          <label for="income">총 수입</label>
-          <div class="inp"><input id="income" type="number" inputmode="numeric" min="0" step="1000" value="300000"><span class="suf">원</span></div>
-        </div>
-        <div class="field">
-          <label for="cost">수수료·비용</label>
-          <div class="inp"><input id="cost" type="number" inputmode="numeric" min="0" step="1000" value="30000"><span class="suf">원</span></div>
-        </div>
-        <div class="field">
-          <label for="hours">투입 시간</label>
-          <div class="inp"><input id="hours" type="number" inputmode="numeric" min="0" step="1" value="20"><span class="suf">시간</span></div>
-        </div>
-        <div class="field">
-          <label for="mins">투입 분</label>
-          <div class="inp"><input id="mins" type="number" inputmode="numeric" min="0" max="59" step="5" value="0"><span class="suf">분</span></div>
-        </div>
-      </div>
-
-      <div class="results" id="r3" aria-live="polite"></div>
-      <p class="finenote">※ 2026년 적용 최저임금은 시간당 10,320원(월 환산 2,156,880원, 고용노동부 고시)입니다. 프리랜서·사업소득은 세금·4대보험을 빼고 비교해 보세요.</p>
-    </div>
-  </section>
-
-  <p class="sitefoot">오늘의 쇼핑꿀템 &amp; 가성비 계산기 · 가격·요금은 변동될 수 있으니 구매 전 상품 페이지에서 꼭 확인하세요.</p>
-</main>
-
-<footer class="law" role="contentinfo">
-  <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-</footer>
-
+    <div class="chips" id="chips" role="tablist" aria-label="카테고리"></div>
+  </header>
+  <div class="bar"><span class="cnt" id="cnt">전체 186개</span></div>
+  <ul class="list" id="list"></ul>
+  <div class="more" id="more"></div>
+  <div class="sentinel" id="sentinel"></div>
+  <p class="foot">가격·배지는 2026-12-26 기준이며 실제 판매 가격은 쿠팡에서 확인해 주세요. 이 페이지는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
+</div>
+<button class="top" id="top" aria-label="맨 위로">↑</button>
 <script>
-(function(){
-  "use strict";
+const ITEMS = [{"i":1,"n":"제주삼다수 그린 무라벨, 2L, 6개","c":"식품·음료","p":6450,"o":6480,"b":"로켓배송","u":"https://link.coupang.com/a/jMSKGHqk20","t":1},{"i":2,"n":"서울우유 1급A우유, 2.3L, 1개","c":"식품·음료","p":7570,"o":7570,"b":"로켓프레시","u":"https://link.coupang.com/a/jMSLVaKYLc","t":1},{"i":3,"n":"신라면 120g, 5개","c":"식품·음료","p":3380,"o":3380,"b":"로켓배송","u":"https://link.coupang.com/a/jMSxnD1Zuu","t":1},{"i":4,"n":"국내산 백오이, 2개입, 1개","c":"식품·음료","p":4980,"o":4980,"b":"로켓프레시","u":"https://link.coupang.com/a/jMSNi1n1VI","t":1},{"i":5,"n":"코멧 순백 3겹 라벤더 바닐라 롤화장지, 30m, 30개입, 1개","c":"생활용품","p":11990,"o":19900,"b":"로켓배송","u":"https://link.coupang.com/a/jNa5EQHog8","t":1},{"i":6,"n":"국내산 애호박, 1개입, 1개","c":"식품·음료","p":2900,"o":2900,"b":"로켓프레시","u":"https://link.coupang.com/a/jMSTWHqB40","t":1},{"i":7,"n":"오뚜기 오뚜기밥 흰밥, 210g, 6개","c":"식품·음료","p":6630,"o":6630,"b":"로켓배송","u":"https://link.coupang.com/a/jMSURQv3u0","t":1},{"i":8,"n":"스파클 생수, 500ml, 40개","c":"식품·음료","p":2690,"o":11200,"b":"리뷰 89.3만","u":"https://link.coupang.com/a/jNa8BWjpsq","t":1},{"i":9,"n":"국내산 양파, 1kg(대), 1개","c":"식품·음료","p":2900,"o":2900,"b":"로켓프레시","u":"https://link.coupang.com/a/jMSVLAHVgy","t":1},{"i":10,"n":"곰곰 아삭한 콩나물, 300g, 1개","c":"식품·음료","p":890,"o":890,"b":"로켓프레시","u":"https://link.coupang.com/a/jMSWVZezf2","t":1},{"i":11,"n":"돌 스위티오 바나나, 1kg 내외, 1개","c":"식품·음료","p":4100,"o":4910,"b":"로켓프레시","u":"https://link.coupang.com/a/jMSXXBV5SC","t":1},{"i":12,"n":"곰곰 신선한 1A 우유, 500ml, 1개","c":"식품·음료","p":1680,"o":1680,"b":"로켓프레시","u":"https://link.coupang.com/a/jMSYQPeOpo","t":1},{"i":13,"n":"남양유업 맛있는 우유 GT, 900ml, 1개","c":"식품·음료","p":2920,"o":2920,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbay4umVo","t":1},{"i":14,"n":"서울우유 더 진한 순수 플레인 요거트, 1.8L, 1개입, 1개","c":"식품·음료","p":7180,"o":7180,"b":"로켓프레시","u":"https://link.coupang.com/a/jMSZTMPc0O","t":1},{"i":15,"n":"흙대파, 750g, 1개","c":"식품·음료","p":2770,"o":2770,"b":"로켓프레시","u":"https://link.coupang.com/a/jMS0SxPQc0","t":1},{"i":16,"n":"탐사 샘물, 1L, 12개","c":"식품·음료","p":4990,"o":4990,"b":"로켓배송","u":"https://link.coupang.com/a/jMS1PofFts","t":1},{"i":17,"n":"곰곰 무항생제 신선한 대란, 15구, 1개","c":"식품·음료","p":6180,"o":6180,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa9HKGnEO","t":1},{"i":18,"n":"오뚜기 진라면 매운맛 120g, 5개","c":"식품·음료","p":3950,"o":3980,"b":"로켓배송","u":"https://link.coupang.com/a/jNbae8ASAu","t":1},{"i":19,"n":"친환경 국내산 팽이버섯, 150g, 1개","c":"식품·음료","p":680,"o":680,"b":"로켓프레시","u":"https://link.coupang.com/a/jMS2MnDB1w","t":1},{"i":20,"n":"육개장 사발면 86g, 6개","c":"식품·음료","p":6000,"o":6000,"b":"로켓배송","u":"https://link.coupang.com/a/jNbbfxi308","t":1},{"i":21,"n":"국내산 햇 감자, 500g, 1개","c":"식품·음료","p":2280,"o":2280,"b":"로켓프레시","u":"https://link.coupang.com/a/jMS3RCAfo4","t":1},{"i":22,"n":"곰곰 신선한 1A 우유, 2.3L, 1개","c":"식품·음료","p":4780,"o":4780,"b":"로켓프레시","u":"https://link.coupang.com/a/jMS4PLpH88","t":1},{"i":23,"n":"안성탕면 125g, 5개","c":"식품·음료","p":3750,"o":3750,"b":"로켓배송","u":"https://link.coupang.com/a/jNbeP5uP12","t":1},{"i":24,"n":"곰곰 무항생제 신선한 특란, 15구, 1개","c":"식품·음료","p":6530,"o":6530,"b":"로켓프레시","u":"https://link.coupang.com/a/jMS5R1ukbk","t":1},{"i":25,"n":"국내산 절단 대파, 300g, 1개","c":"식품·음료","p":1980,"o":1980,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa72HGD7Y","t":1},{"i":26,"n":"국내산 청양고추, 60g, 1개","c":"식품·음료","p":1680,"o":1680,"b":"로켓프레시","u":"https://link.coupang.com/a/jMS6MExVIG","t":1},{"i":27,"n":"돌 바나나, 800g 내외, 1개","c":"식품·음료","p":1980,"o":2280,"b":"로켓프레시","u":"https://link.coupang.com/a/jMS7PkDNqT","t":1},{"i":28,"n":"국내산 무, 1개입, 1개","c":"식품·음료","p":1580,"o":1580,"b":"로켓프레시","u":"https://link.coupang.com/a/jMS8MQ6zNA","t":1},{"i":29,"n":"동원참치 라이트 스탠다드, 150g, 2개","c":"식품·음료","p":6190,"o":6190,"b":"로켓배송","u":"https://link.coupang.com/a/jNblK1Hupg","t":1},{"i":30,"n":"국내산 알배기, 1개입, 1개","c":"식품·음료","p":1980,"o":1980,"b":"로켓프레시","u":"https://link.coupang.com/a/jMS9DEzVsW","t":1},{"i":31,"n":"곰곰 우유식빵, 330g, 1개","c":"식품·음료","p":2180,"o":2180,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbmlDwKzI","t":1},{"i":32,"n":"충남오감 세도농협 GAP 인증 대추방울토마토, 500g, 1박스","c":"식품·음료","p":4820,"o":4820,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbjyvMjTw","t":1},{"i":33,"n":"국내산 양배추, 1개입, 1개","c":"식품·음료","p":2390,"o":2390,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbh8vhcvk","t":1},{"i":34,"n":"코카콜라 오리지널, 215ml, 6개","c":"식품·음료","p":4890,"o":5380,"b":"로켓배송","u":"https://link.coupang.com/a/jNa64jLmKW","t":1},{"i":35,"n":"서울우유 목장의 신선함이 살아있는 우유, 1L, 1개","c":"식품·음료","p":3560,"o":3700,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa4O3TCZU","t":1},{"i":36,"n":"무항생제 신선 특란 1.8kg, 30구, 1개","c":"식품·음료","p":7090,"o":7990,"b":"로켓프레시","u":"https://link.coupang.com/a/jMSStZUK16","t":1},{"i":37,"n":"다향 1등급 훈제 오리 슬라이스, 600g, 1개","c":"식품·음료","p":9900,"o":16900,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa5pbc78S","t":1},{"i":38,"n":"동원샘물 무라벨, 2L, 12개","c":"식품·음료","p":6330,"o":9960,"b":"로켓배송","u":"https://link.coupang.com/a/jMTaAsAhAi","t":1},{"i":39,"n":"국내산 부추, 150g, 1봉","c":"식품·음료","p":2400,"o":2400,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbb2cNZIq","t":1},{"i":40,"n":"국내산 친환경 느타리버섯, 200g, 1개","c":"식품·음료","p":1340,"o":1340,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa5Wqm8L6","t":1},{"i":41,"n":"국내산 브로콜리, 1개입, 1개","c":"식품·음료","p":2290,"o":2290,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa6e2gSm4","t":1},{"i":42,"n":"너구리 얼큰한맛 120g, 15개","c":"식품·음료","p":11310,"o":13260,"b":"로켓배송","u":"https://link.coupang.com/a/jMTbHLDaii","t":1},{"i":43,"n":"풀무원샘물 생수 무라벨, 2L, 12개","c":"식품·음료","p":6900,"o":6900,"b":"로켓배송","u":"https://link.coupang.com/a/jNbfIZU6W4","t":1},{"i":44,"n":"카누 마일드 로스트 아메리카노 원두커피믹스, 900mg, 30개입, 1개","c":"식품·음료","p":7920,"o":7920,"b":"로켓배송","u":"https://link.coupang.com/a/jNbk7lPFca","t":1},{"i":45,"n":"비비고 왕교자 만두 (냉동), 315g, 1개","c":"식품·음료","p":4880,"o":7980,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa8T6ITfM","t":1},{"i":46,"n":"스미후루 감숙왕 바나나, 800g 내외, 1개","c":"식품·음료","p":3090,"o":3590,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbdcEL87o","t":1},{"i":47,"n":"양상추, 1개입, 1봉","c":"식품·음료","p":1980,"o":1980,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTcyNpKge","t":1},{"i":48,"n":"국내산 시금치, 200g, 1개","c":"식품·음료","p":1980,"o":1980,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa6w8XWfs","t":1},{"i":49,"n":"맑은물에 국산콩 100% 촌두부, 550g, 1개","c":"식품·음료","p":3580,"o":3580,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbl0Kvxv2","t":1},{"i":50,"n":"파프리카 혼합 2입(빨강+노랑), 2개입, 1개","c":"식품·음료","p":3440,"o":3440,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTdxCCPYa","t":1},{"i":51,"n":"베트남산 스텔라나 고산지 바나나, 800g 내외, 1개","c":"식품·음료","p":2640,"o":2640,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbfZRuF2a","t":1},{"i":52,"n":"오뚜기 열라면 120g, 5개","c":"식품·음료","p":3880,"o":3980,"b":"로켓배송","u":"https://link.coupang.com/a/jNbduwkCOq","t":1},{"i":53,"n":"곰곰 데일리 체다치즈 슬라이스 5매입, 20g, 5개입, 1개","c":"식품·음료","p":1810,"o":1810,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbbud3ajA","t":1},{"i":54,"n":"풀무원 무농약 특등급 국산콩 콩나물, 200g, 1개","c":"식품·음료","p":1920,"o":1920,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa9W5VIYe","t":1},{"i":55,"n":"세타필 모이스춰라이징 로션, 236ml, 1개","c":"뷰티·케어","p":9500,"o":15300,"b":"로켓배송","u":"https://link.coupang.com/a/jNbkvqGcNM","t":1},{"i":56,"n":"매일바이오 락토프리 그릭요거트 무가당 플레인, 400g, 1개","c":"식품·음료","p":3980,"o":3980,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa8iNbo3o","t":1},{"i":57,"n":"국내산 청경채, 150g, 1팩","c":"식품·음료","p":2080,"o":2080,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTeuTeURU","t":1},{"i":58,"n":"펩시 제로슈거 라임향 탄산음료, 190ml, 30개","c":"식품·음료","p":12900,"o":12900,"b":"로켓배송","u":"https://link.coupang.com/a/jNbopOEYoK","t":1},{"i":59,"n":"서울우유, 1.8L, 1개","c":"식품·음료","p":5970,"o":5970,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa47IvSns","t":1},{"i":60,"n":"곰곰 돌돌말이 무연골 대패 삼겹살 (냉동), 500g, 1개","c":"식품·음료","p":6950,"o":8990,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbiZAPIPs","t":1},{"i":61,"n":"대추방울토마토, 500g, 1개","c":"식품·음료","p":4880,"o":4880,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbcihgIns","t":1},{"i":62,"n":"삼립 56시간 저온숙성 탕종 찰 숙식빵, 420g, 1개","c":"식품·음료","p":3280,"o":3280,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbgAf7H64","t":1},{"i":63,"n":"서울우유 나100% 우유, 500ml, 1개","c":"식품·음료","p":1920,"o":1920,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTfB786qi","t":1},{"i":64,"n":"오리온초코파이 정, 468g, 1개","c":"식품·음료","p":4240,"o":4800,"b":"로켓배송","u":"https://link.coupang.com/a/jNblsOxaYC","t":1},{"i":65,"n":"탐사 실속형 배변패드, 100개입, 1개","c":"생활용품","p":6190,"o":10490,"b":"로켓배송","u":"https://link.coupang.com/a/jNbkdik4Ae","t":1},{"i":66,"n":"국내산 표고버섯, 100g, 1개","c":"식품·음료","p":1980,"o":1980,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbcErM3mC","t":1},{"i":67,"n":"곰곰 깐 메추리알, 270g, 1봉","c":"식품·음료","p":3420,"o":3420,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbjWq26Dc","t":1},{"i":68,"n":"곰곰 맥반석 구운란, 15구, 1개","c":"식품·음료","p":7990,"o":7990,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTgyq5Tzg","t":1},{"i":69,"n":"삼호어묵 부산어묵 바른사각, 240g, 1개","c":"식품·음료","p":1440,"o":1440,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa9aU8x3s","t":1},{"i":70,"n":"국내산 깐마늘, 80g, 1개","c":"식품·음료","p":1130,"o":1130,"b":"로켓프레시","u":"https://link.coupang.com/a/jMThwkjE4G","t":1},{"i":71,"n":"앵커 버터 (냉동), 227g, 1개","c":"식품·음료","p":4910,"o":4910,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbipyGwsS","t":1},{"i":72,"n":"곰곰 아삭한 숙주나물, 300g, 1봉","c":"식품·음료","p":1190,"o":1190,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTix7WCKi","t":1},{"i":73,"n":"곰곰 만능두부, 300g, 1개","c":"식품·음료","p":990,"o":990,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa9sHnhYG","t":1},{"i":74,"n":"국내산 흙당근, 1개입, 1개","c":"식품·음료","p":990,"o":990,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTjw8XooS","t":1},{"i":75,"n":"팔도 비락식혜, 238ml, 12개","c":"식품·음료","p":7620,"o":17600,"b":"로켓배송","u":"https://link.coupang.com/a/jNbmQ7iAXk","t":1},{"i":76,"n":"국내산 양배추 1/2통, 500g, 1개","c":"식품·음료","p":1900,"o":1900,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTkuYlsbY","t":1},{"i":77,"n":"더건강한 샌드위치햄, 90g, 1개","c":"식품·음료","p":2580,"o":3480,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbfph8pr2","t":1},{"i":78,"n":"귤탐 당도선별 11Brix 감귤, 2kg(로열과), 1개","c":"식품·음료","p":10990,"o":20900,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTlrUbYMm","t":1},{"i":79,"n":"못생겨도 맛있는 애호박 1입, 1개입, 1개, 200g","c":"식품·음료","p":2480,"o":2480,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbiHuLnEq","t":1},{"i":80,"n":"소가 찌개두부, 290g, 1개","c":"식품·음료","p":1440,"o":1440,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbcWc14Sa","t":1},{"i":81,"n":"무항생제 신선한 특란, 30구, 1개","c":"식품·음료","p":7980,"o":7980,"b":"로켓프레시","u":"https://link.coupang.com/a/jNboJJvUvk","t":1},{"i":82,"n":"국내산 양파(소), 1kg, 1개","c":"식품·음료","p":2380,"o":2380,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa33C0jue","t":1},{"i":83,"n":"GAP인증 밀양 깻잎, 30g, 1팩","c":"식품·음료","p":1980,"o":1980,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTmpFx8jk","t":1},{"i":84,"n":"참 고기엔 참소스, 570g, 1개","c":"식품·음료","p":3500,"o":3500,"b":"로켓배송","u":"https://link.coupang.com/a/jNbnG2z0hM","t":1},{"i":85,"n":"오뚜기 진라면 순한맛 컵 65g, 6개","c":"식품·음료","p":4850,"o":6480,"b":"로켓배송","u":"https://link.coupang.com/a/jNbpqyzUUS","t":1},{"i":86,"n":"곰곰 신선한 저지방우유, 900ml, 2개","c":"식품·음료","p":3690,"o":3690,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbhcKK1Lw","t":1},{"i":87,"n":"아쿠아시스 먹는샘물 무라벨, 2L, 12개","c":"식품·음료","p":5590,"o":6290,"b":"로켓배송","u":"https://link.coupang.com/a/jNbm6XUJBk","t":1},{"i":88,"n":"곰곰 데일리 우유, 900ml, 2개","c":"식품·음료","p":3400,"o":3400,"b":"로켓프레시","u":"https://link.coupang.com/a/jNa6NIjpEi","t":1},{"i":89,"n":"국내산 깐쪽파, 200g, 1개","c":"식품·음료","p":3570,"o":3570,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTnOdyJEa","t":1},{"i":90,"n":"올레길 AI 당도선별 11brix 감귤, 3kg(대과), 1개","c":"식품·음료","p":11990,"o":12990,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbgUSJH4e","t":1},{"i":91,"n":"곰곰 100% 국산콩 두부, 300g, 1개","c":"식품·음료","p":1990,"o":1990,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbhSumlvF","t":1},{"i":92,"n":"마가렛트 롯데제과 오리지널, 352g, 1개","c":"식품·음료","p":4440,"o":5280,"b":"로켓배송","u":"https://link.coupang.com/a/jNbghOxnun","t":1},{"i":93,"n":"신라명과 쫄깃한 생우유 식빵, 390g, 1개입, 1개","c":"식품·음료","p":3530,"o":3530,"b":"로켓프레시","u":"https://link.coupang.com/a/jMToNkH4Zo","t":1},{"i":94,"n":"델몬트 베트남산 바나나, 1개, 800g 내외","c":"식품·음료","p":2000,"o":2000,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbnqK0EUe","t":1},{"i":95,"n":"국내산 깻잎, 60g, 1팩","c":"식품·음료","p":2970,"o":2970,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTpJr7UYu","t":1},{"i":96,"n":"신선한 대란, 30구, 1박스","c":"식품·음료","p":6980,"o":6980,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTqHSpPFY","t":1},{"i":97,"n":"CJ맛밤, 80g, 1개","c":"식품·음료","p":2570,"o":2570,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTrIlGhOf","t":1},{"i":98,"n":"롯데제과 칙촉 오리지널, 168g, 4개","c":"식품·음료","p":8410,"o":19200,"b":"로켓배송","u":"https://link.coupang.com/a/jMTsLk3qRo","t":1},{"i":99,"n":"동서 오레오 화이트 샌드위치 쿠키, 100g, 3개","c":"식품·음료","p":3540,"o":3600,"b":"로켓배송","u":"https://link.coupang.com/a/jMTtJpAPIG","t":1},{"i":100,"n":"고래밥 볶음양념맛, 46g, 5개","c":"식품·음료","p":3500,"o":3500,"b":"로켓배송","u":"https://link.coupang.com/a/jMTwcLwEDI","t":1},{"i":101,"n":"서울우유 A2플러스 우유, 1개, 710ml","c":"식품·음료","p":3510,"o":3510,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbdLCg8l2","t":1},{"i":102,"n":"브라운 프리미엄 옐로우 도톰한 아기 물티슈 캡형, 73g, 72매, 10개","c":"생활용품","p":18900,"o":34900,"b":"로켓배송","u":"https://link.coupang.com/a/jNa1PGNTwq","t":1},{"i":103,"n":"듀라셀 오리지널 AAA 건전지, 20개입, 1개","c":"생활용품","p":10430,"o":19320,"b":"로켓배송","u":"https://link.coupang.com/a/jNa19kfso8","t":1},{"i":104,"n":"롯데웰푸드 빈츠, 102g, 1개","c":"식품·음료","p":3630,"o":3630,"b":"리뷰 6.4만","u":"https://link.coupang.com/a/jNa7jQOOEC","t":1},{"i":105,"n":"센소다인 멀티케어 엑스 충치 시린이 치약, 120g, 1개","c":"뷰티·케어","p":7400,"o":7400,"b":"판매자로켓","u":"https://link.coupang.com/a/jNbpIFATL2","t":1},{"i":106,"n":"신라면 큰사발면 114g, 3개","c":"식품·음료","p":3930,"o":3930,"b":"로켓배송","u":"https://link.coupang.com/a/jMTu9OdRam","t":1},{"i":107,"n":"오리온 썬 오리지널 스낵, 80g, 3개","c":"식품·음료","p":6250,"o":6250,"b":"로켓배송","u":"https://link.coupang.com/a/jMTw8HMdZ6","t":1},{"i":108,"n":"연세우유 전용목장 흰우유, 900ml, 1개","c":"식품·음료","p":2780,"o":2780,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbeu5g3xY","t":1},{"i":109,"n":"몽쉘 생크림 케이크 카카오, 408g, 1개","c":"식품·음료","p":5200,"o":5200,"b":"로켓배송","u":"https://link.coupang.com/a/jNbe8qEeXc","t":1},{"i":110,"n":"농심 튀김우동 큰사발면 111g, 6개","c":"식품·음료","p":6900,"o":6900,"b":"로켓배송","u":"https://link.coupang.com/a/jMTx6tHzNc","t":1},{"i":111,"n":"청우식품 참깨스틱 진, 220g, 1개","c":"식품·음료","p":3110,"o":3110,"b":"로켓배송","u":"https://link.coupang.com/a/jMTzhdTzXw","t":1},{"i":112,"n":"신선 대란 1560g, 30구, 1개","c":"식품·음료","p":6980,"o":6980,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbbJ1Aylw","t":1},{"i":113,"n":"롯데웰푸드 칸쵸 초코, 196g, 2개","c":"식품·음료","p":6920,"o":6920,"b":"로켓배송","u":"https://link.coupang.com/a/jMTAhSp80q","t":1},{"i":114,"n":"오리온 포카칩 어니언맛, 66g, 4개","c":"식품·음료","p":5160,"o":6000,"b":"로켓배송","u":"https://link.coupang.com/a/jNbjhrZ0dE","t":1},{"i":115,"n":"해태htb 갈배사이다 제로, 355ml, 24개","c":"식품·음료","p":9690,"o":19900,"b":"로켓배송","u":"https://link.coupang.com/a/jMTBpzjkDQ","t":1},{"i":116,"n":"피지 모락셀라 빨래쉰내 냄새제거 실내건조 세탁세제 코튼향 리필, 2.3L, 1개","c":"생활용품","p":12850,"o":30900,"b":"로켓배송","u":"https://link.coupang.com/a/jMTCpYdXxc","t":1},{"i":117,"n":"동원 JUST 노슈가 스위트콘, 340g, 1개","c":"식품·음료","p":1520,"o":2280,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbo51xioe","t":1},{"i":118,"n":"매일바이오 락토프리 무가당 저지방 그릭요거트, 400g, 1개","c":"식품·음료","p":3870,"o":3870,"b":"로켓프레시","u":"https://link.coupang.com/a/jNbmBIZbEq","t":1},{"i":119,"n":"깨끗한나라 톡톡 뽑아쓰는 무표백 천연펄프 키친타올, 100매, 6개","c":"생활용품","p":6440,"o":14900,"b":"로켓배송","u":"https://link.coupang.com/a/jMTDwrXc3E","t":1},{"i":120,"n":"락앤락 튼튼한 빨래건조대, 블랙","c":"생활용품","p":29710,"o":45000,"b":"로켓배송","u":"https://link.coupang.com/a/jMTEs1fgei","t":1},{"i":121,"n":"오리온 왕꿈틀이 젤리, 67g, 8개","c":"식품·음료","p":6250,"o":6250,"b":"로켓배송","u":"https://link.coupang.com/a/jMTFtxIssC","t":1},{"i":122,"n":"스웨이 식기세척기 액체 캡슐 세제 레몬향 55입, 440g, 1개","c":"주방·가전","p":9900,"o":31400,"b":"로켓배송","u":"https://link.coupang.com/a/jMTGAdqnS0","t":1},{"i":123,"n":"스너글 고농축 섬유유연제 블루 스파클 플러스 리필, 2.6L, 1개","c":"생활용품","p":9200,"o":25900,"b":"로켓배송","u":"https://link.coupang.com/a/jNa1elY5Mi","t":1},{"i":124,"n":"오뚜기옛날 오쉐프 참기름, 1.8L, 2개","c":"식품·음료","p":43860,"o":43860,"b":"로켓배송","u":"https://link.coupang.com/a/jMTHx4jAZM","t":1},{"i":125,"n":"바다숲 한입에 쏙 구운감태, 6개, 2.5g","c":"식품·음료","p":5190,"o":6690,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTIwEaIr6","t":1},{"i":126,"n":"하이브라이트 복사용지 A4용지 80g, 5000개, A4","c":"생활용품","p":32900,"o":103200,"b":"로켓배송","u":"https://link.coupang.com/a/jMTJxRpu2e","t":1},{"i":127,"n":"클로버나인 에어 풀커버 자가복원 고투명 TPU 휴대폰 액정보호필름 2p 세트, 2세트","c":"디지털·기타","p":9700,"o":19800,"b":"로켓배송","u":"https://link.coupang.com/a/jMTKJf3sHc","t":1},{"i":128,"n":"코카콜라 제로 제로 무라벨, 370ml, 18개","c":"식품·음료","p":13860,"o":20900,"b":"로켓배송","u":"https://link.coupang.com/a/jNa1uSpqc8","t":1},{"i":129,"n":"마니커 닭터의자연 무항생제 인증 1등급 닭다리 북채 (냉장), 500g, 1개","c":"식품·음료","p":5600,"o":6500,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTLYlK1HE","t":1},{"i":130,"n":"스너글 건조기용 드라이시트 블루스파클 플러스 상쾌한 포근향 본품, 120개입, 1개","c":"생활용품","p":11100,"o":26900,"b":"로켓배송","u":"https://link.coupang.com/a/jMTM423WJE","t":1},{"i":131,"n":"MANTU 사계절용 밀크 벨벳 극세사 담요","c":"생활용품","p":7830,"o":23550,"b":"로켓배송","u":"https://link.coupang.com/a/jMTN5R189I","t":1},{"i":132,"n":"더건강한 부드러운 닭가슴살 직화 스테이크, 100g, 20개","c":"식품·음료","p":32740,"o":99600,"b":"로켓프레시","u":"https://link.coupang.com/a/jMTPerR2vA","t":1},{"i":133,"n":"이엔푸드 백초생강, 1.3kg, 6개","c":"식품·음료","p":12000,"o":12000,"b":"로켓배송","u":"https://link.coupang.com/a/jMTQlz5ksu","t":1},{"i":134,"n":"크로스메디컬 의료용 1등급 허리보호대, 1개","c":"생활용품","p":19800,"o":58900,"b":"로켓배송","u":"https://link.coupang.com/a/jMTRt9fqns","t":1},{"i":135,"n":"하늬홈 간편한끼 전자레인지 냉동밥 용기, 320ml, 5개","c":"주방·가전","p":13200,"o":23900,"b":"로켓배송","u":"https://link.coupang.com/a/jMTSB0bRmu","t":1},{"i":136,"n":"휠라 방한 귀마개, 화이트, 1개","c":"패션·잡화","p":4990,"o":15900,"b":"로켓배송","u":"https://link.coupang.com/a/jNa2q0z82e","t":1},{"i":137,"n":"건전지 잔량테스터기 배터리측정계 가벼운 진단기 체크, 1개","c":"디지털·기타","p":11340,"o":12600,"b":"로켓배송","u":"https://link.coupang.com/a/jMTTze2O2C","t":1},{"i":138,"n":"홈럭스 때타올 TPU 샤워장갑 목욕 때밀이 각질관리 고탄성 샤워글러브, 1개, 1개입, 스카이 블루","c":"생활용품","p":11900,"o":48100,"b":"로켓배송","u":"https://link.coupang.com/a/jMTUCK7Bpk","t":1},{"i":139,"n":"HanilMedical 전기요 온도조절기 4PIN HL-203D 랜덤발송, 1개","c":"주방·가전","p":10000,"o":34000,"b":"로켓배송","u":"https://link.coupang.com/a/jMTVyFh8zk","t":1},{"i":140,"n":"연화삼월 갤럭시 사생활보호필름 강화유리 휴대폰 액정보호필름 똥손탈출 부착 가이드 지문방지, 2개","c":"디지털·기타","p":12800,"o":42800,"b":"로켓배송","u":"https://link.coupang.com/a/jMTWz0fB6q","t":1},{"i":141,"n":"플러클 임산부 안전벨트 고정 벨트클립, 1개, 검정","c":"생활용품","p":14800,"o":50000,"b":"판매자로켓","u":"https://link.coupang.com/a/jNbqMjtwK4","t":1},{"i":142,"n":"마리엔메이 트라넥사믹산 + 글루타티온 아이크림 기획세트, 30g, 1개","c":"뷰티·케어","p":9900,"o":20500,"b":"로켓배송","u":"https://link.coupang.com/a/jMSmLU8u7g","t":1},{"i":143,"n":"해솔당 국산 감초 특품 한방재료, 1개, 100g","c":"식품·음료","p":8610,"o":29570,"b":"판매자로켓","u":"https://link.coupang.com/a/jNbqpH2m9k","t":1},{"i":144,"n":"Givaz 3 in 1 차량용 헤드레스트 멀티 컵홀더 접이식 스마트폰 거치대 뒷좌석 가방걸이 자동차 수납용품, 블랙, 1개","c":"디지털·기타","p":9900,"o":31900,"b":"로켓배송","u":"https://link.coupang.com/a/jMTXFfLrJ6","t":1},{"i":145,"n":"쬬린 단정한 줄무늬 프릴양말 5P","c":"패션·잡화","p":9900,"o":29900,"b":"로켓배송","u":"https://link.coupang.com/a/jMTYIn3rCC","t":1},{"i":146,"n":"[하루50박스한정] 꿀당도 국내산 호박고구마 호풍미고구마, 1박스, 특상 3kg","c":"식품·음료","p":11900,"o":35200,"b":"리뷰 42","u":"https://link.coupang.com/a/jNbsqnYnJs","t":1},{"i":147,"n":"[산지직송 특가] 해남 고당도 호풍미 호박고구마 꿀고구마, 1박스, 호박고구마 2kg 한입","c":"식품·음료","p":5990,"o":20000,"b":"로켓배송","u":"https://link.coupang.com/a/jMTZHTY2WO","t":1},{"i":148,"n":"쬬린 단아한 무지 프릴 중목양말 4P","c":"패션·잡화","p":9900,"o":29900,"b":"로켓배송","u":"https://link.coupang.com/a/jMT0ICX2po","t":1},{"i":149,"n":"JLVJ 여성 가을겨울 니트티 패션 라운드넥 루즈핏 티셔츠 여자 베이직 스웨터","c":"패션·잡화","p":22120,"o":73760,"b":"판매자로켓","u":"https://link.coupang.com/a/jNbp54yupU","t":1},{"i":150,"n":"JLVJ 여성 모직 와이드팬츠 겨울 9부 모직바지 여자 슬랙스 패션 통바지","c":"패션·잡화","p":22460,"o":74880,"b":"로켓배송","u":"https://link.coupang.com/a/jMT1I1XOX6","t":1},{"i":151,"n":"FINE ART 남성용 슬림핏 경량 패딩 점퍼 심플한 스탠드 칼라 데일리 보온 자켓 아우터 3컬러","c":"패션·잡화","p":19800,"o":63900,"b":"로켓배송","u":"https://link.coupang.com/a/jMT2NeCqQu","t":1},{"i":152,"n":"JLVJ 여성 후드 아우터 집업 루즈핏 보온 여자 가을겨울 후드티","c":"패션·잡화","p":17990,"o":59980,"b":"판매자로켓","u":"https://link.coupang.com/a/jNbq7dL3mu","t":1},{"i":153,"n":"쬬린 산뜻한 컬러 줄무늬 중목양말 6P","c":"패션·잡화","p":9900,"o":29900,"b":"판매자로켓","u":"https://link.coupang.com/a/jNbs1lNFWm","t":1},{"i":154,"n":"쬬린 심플한 데일리 스포츠 중목양말 5P","c":"패션·잡화","p":9900,"o":29900,"b":"로켓배송","u":"https://link.coupang.com/a/jMT3L9y1AW","t":1},{"i":155,"n":"JLVJ 여성 니트 후드티 가을겨울 오버핏 캐주얼 여자 니트티셔츠","c":"패션·잡화","p":20590,"o":68640,"b":"로켓배송","u":"https://link.coupang.com/a/jMT4I2CoHk","t":1},{"i":156,"n":"[타임특가] 아삭아삭 국내산 부사사과, 1박스, 3kg","c":"식품·음료","p":11900,"o":38000,"b":"로켓배송","u":"https://link.coupang.com/a/jMT5JESaHI","t":1},{"i":157,"n":"[파격특가할인] 포슬포슬 국내산 감자 햇감자, 1박스, 3kg (대)","c":"식품·음료","p":7900,"o":23700,"b":"로켓배송","u":"https://link.coupang.com/a/jMT6KZem2S","t":1},{"i":158,"n":"[아삭달큰] 제주 구좌당근 흙 햇당근, 1박스, 2kg 중","c":"식품·음료","p":8900,"o":26400,"b":"리뷰 24","u":"https://link.coupang.com/a/jNbsMSt7lc","t":1},{"i":159,"n":"[선착순30명] 고당도 제주 한라봉 명절 설 선물세트, 1박스, 일반 2kg","c":"식품·음료","p":11000,"o":32000,"b":"리뷰 17","u":"https://link.coupang.com/a/jNbth8lClE","t":1},{"i":160,"n":"DNPO 34cm 양단 실리콘 빨대 세척솔 30cm 긴 빨대세척 가능, 핑크색, 1세트","c":"주방·가전","p":6500,"o":20000,"b":"판매자로켓","u":"https://link.coupang.com/a/jNbr6GMvIG","t":1},{"i":161,"n":"SoftDiary 쫀쫀한 여성 니삭스 배색 긴양말 4켤레 세트","c":"패션·잡화","p":9900,"o":28900,"b":"판매자로켓","u":"https://link.coupang.com/a/jNbtwDakgu","t":1},{"i":162,"n":"뉴발란스키즈 에센셜 롱 다운점퍼","c":"패션·잡화","p":154870,"o":329000,"b":"로켓배송","u":"https://link.coupang.com/a/jMT7Hn3AfQ","t":1},{"i":163,"n":"[1+1] 제시본 따뜻한 기모 골덴 와이드 팬츠 편한 밴딩 겨울 코듀로이 커플 바지 빅사이즈","c":"패션·잡화","p":36800,"o":119600,"b":"리뷰 9","u":"https://link.coupang.com/a/jNbrpp85Qa","t":1},{"i":164,"n":"1+1 IEDUOS주니어 남녀공용 트레이닝복  초등학생 남아 여아 추리닝 바지 봄 가을 겨울 와이드 팬츠 2종세트 단층/기모 두 가지 안감 선택 가능","c":"패션·잡화","p":33900,"o":53000,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMT8Otoy3o","t":1},{"i":165,"n":"1+1 겨울 기모 사이드 스냅 와이드 트레이닝 팬츠","c":"패션·잡화","p":39900,"o":89900,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMT9IDjkt2","t":1},{"i":166,"n":"2026 갓힛 발열조끼 겨울 열선 온열 등산 패딩 배터리포함","c":"패션·잡화","p":59800,"o":89900,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jNa3JYa4NU","t":1},{"i":167,"n":"[기모 부츠컷] 여성 세미 부츠컷 스판바지 에이플심플 겨울기모바지 44, 55, 66, 77, 88, 99 빅사이즈까지","c":"패션·잡화","p":14940,"o":23900,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUaPw0KWW","t":1},{"i":168,"n":"[메르나뛰] 포근 스웨이드 심플 키높이 퍼안감 겨울 방한 여성 메리제인 단화 ME800","c":"패션·잡화","p":28900,"o":56000,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUbMhkkns","t":1},{"i":169,"n":"닥스 남성 양가죽 장갑 퍼안감 스마트폰 터치 선물포장 쇼핑백 겨울 방한","c":"패션·잡화","p":58900,"o":89000,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUcKOZOsC","t":1},{"i":170,"n":"라뷰드 2개 세트 슬림핏 프릴 골지 니트 목폴라 데일리 목티","c":"패션·잡화","p":19800,"o":95240,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUdHeKYI8","t":1},{"i":171,"n":"라세르 겨울 방한 기모 바라클라바","c":"패션·잡화","p":9800,"o":65000,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUeO0OH3Q","t":1},{"i":172,"n":"라이프컴바인 1+1 남성벨트 남자 허리띠 정장 가죽","c":"패션·잡화","p":9800,"o":65000,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMSz63q3zM","t":1},{"i":173,"n":"럭키제이 여성 겨울 기모 패치 맨투맨 레터링 루즈핏 캐주얼 티셔츠","c":"패션·잡화","p":22800,"o":98000,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jNa3nByAoK","t":1},{"i":174,"n":"르무통 이지 발 편한 메리노울 로퍼 운동화","c":"패션·잡화","p":116900,"o":149000,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUfT6avsq","t":1},{"i":175,"n":"르포스 남자 기모 레깅스 타이즈 내복 하의 2p","c":"패션·잡화","p":14300,"o":49900,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jNa2GBW6j6","t":1},{"i":176,"n":"모아든 프리미엄 암막 여행용 숙면 수면안대","c":"생활용품","p":16900,"o":76900,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUgN7isJU","t":1},{"i":177,"n":"블랙야크 P-CG 롱패딩 겨울 방한 패딩점퍼","c":"패션·잡화","p":159000,"o":318000,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUhJeXUvA","t":1},{"i":178,"n":"비바슈슈 남성용 쫀쫀하고 목이 긴 무지 중목 양말 8켤레","c":"패션·잡화","p":14990,"o":74990,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUiJUiW5Y","t":1},{"i":179,"n":"아나파 2중 압박 손목보호대 1개","c":"생활용품","p":15890,"o":17900,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUjFvDmuW","t":1},{"i":180,"n":"위베이지크 캐주얼 학생 책 가방 스트링 백팩","c":"패션·잡화","p":26900,"o":134500,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jNa23F0dC8","t":1},{"i":181,"n":"유랑캐리어 여행용 캐리어 28인치 24인치 20인치 기내용 독일소재 PC 히노모토 바퀴","c":"패션·잡화","p":139980,"o":189000,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUkF3xZS0","t":1},{"i":182,"n":"이노벨런스 기능성 아치 쿠션 깔창","c":"패션·잡화","p":9800,"o":60000,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUlCt1hq8","t":1},{"i":183,"n":"주리에떼 14K 18K 여성 데일리 골드 큐빅 프레리 로마 금 목걸이","c":"패션·잡화","p":218800,"o":419000,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUmCdUKzI","t":1},{"i":184,"n":"타이탄워크 에어홀 안면 방한마스크 김서림방지 기모","c":"패션·잡화","p":18900,"o":42900,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUnCAFbBk","t":1},{"i":185,"n":"트립온 대용량 접이식 여행가방 보스턴백","c":"패션·잡화","p":9800,"o":69000,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUoJmHryu","t":1},{"i":186,"n":"헤어센틱 짱짱한 무매듭 여성 머리끈 500개+파우치 5개","c":"패션·잡화","p":8900,"o":50000,"b":"쿠팡 인기 상품","u":"https://link.coupang.com/a/jMUpHyNpKK","t":1}];
+const CATS = ["식품·음료", "패션·잡화", "생활용품", "주방·가전", "디지털·기타", "뷰티·케어"];
+const CATCOLOR = {"식품·음료": "#E08A1E", "패션·잡화": "#7A5BD6", "생활용품": "#2C9E7A", "디지털·기타": "#3B82C4", "주방·가전": "#C2553D", "뷰티·케어": "#D65A96"};
+const PAGE = 24;
+const $ = s => document.querySelector(s);
+const listEl = $('#list'), chipsEl = $('#chips'), qEl = $('#q'), cntEl = $('#cnt'), moreEl = $('#more'), sentinel = $('#sentinel'), topEl = $('#top');
+let curCat = '전체', curQ = '', shown = PAGE, filtered = ITEMS;
 
-  /* ================= 상품 데이터 ================= */
-  var CAT_NAME = { "100":"홈 & 리빙", "200":"뷰티 & 생활", "300":"식품 & 음료", "400":"겨울 & 난방", "600":"디지털 스토어" };
-  var PRODUCTS = [
-    { no:"101", cat:"100", name:"코멧 순백 라벤더 3겹 롤화장지 30롤", feat:"3겹 도톰한 화장지 · 순백 라벤더 · 30롤 대용량", price:"11,990원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvchkrVHfU", kw:"화장지 휴지 두루마리 롤티슈 생활용품" },
-    { no:"102", cat:"100", name:"다우니 실내건조 섬유유연제 1L×2", feat:"실내건조 프레시클린 · 뭉침 적은 1L 2개 세트", price:"11,800원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvciswqXxk", kw:"섬유유연제 다우니 빨래 세탁 실내건조" },
-    { no:"103", cat:"100", name:"탐사 파워워시 액체세탁세제 2.5L×4", feat:"강력 세정력 · 2.5L 4통 대용량 세트", price:"10,990원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvcjoruxFY", kw:"세탁세제 액체세제 빨래 탐사 대용량" },
-    { no:"201", cat:"200", name:"메디플라워 보니타가든 핸드크림 6종 세트", feat:"보니타가든 향 6가지 · 선물하기 좋은 핸드크림 세트", price:"11,900원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvcnZ6ajQW", kw:"핸드크림 보습 손 선물 세트 뷰티" },
-    { no:"301", cat:"300", name:"맥심 모카골드 커피믹스 220입", feat:"모카골드 마일드 · 220개입 대용량", price:"26,040원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvcl0xiBUa", kw:"커피 믹스 맥심 모카골드 커피믹스 식품 음료" },
-    { no:"302", cat:"300", name:"제주삼다수 2L 12병", feat:"제주 화산암반수 · 2L 12병 묶음 생수", price:"12,980원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvcksjQIii", kw:"생수 삼다수 물 2L 미네랄 음료" },
-    { no:"401", cat:"400", name:"해피데이 포켓 핫팩 150g 50개", feat:"150g 대용량 포켓 핫팩 50개 · 겨울 필수템", price:"23,800원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvcmRRRCxg", kw:"핫팩 손난로 포켓 난방 겨울 보온" },
-    { no:"402", cat:"400", name:"한일의료기 탄소열선 전기요 1인용", feat:"탄소열선 HL-D205 M · 1인용 전기요", price:"27,900원", kind:"coupang", btn:"쿠팡에서 보기", url:"https://link.coupang.com/a/jvcoZ7weWW", kw:"전기요 전기장판 온열 난방 겨울 탄소열선" },
-    { no:"601", cat:"600", name:"캡컷 템플릿·스티커 스토어 (Ko-fi)", feat:"캡컷 템플릿 · 이모티콘 스티커 · 디지털 에셋", price:"디지털", kind:"store", btn:"스토어 보기", url:"https://ko-fi.com/aiyeonggi", kw:"캡컷 capcut 템플릿 스티커 에셋 ko-fi 코피 디지털" },
-    { no:"602", cat:"600", name:"디지털 에셋 스토어 (Gumroad)", feat:"숏폼 템플릿 · 디지털 번들 · 콘텐츠 키트", price:"디지털", kind:"store", btn:"스토어 보기", url:"https://aiyeonggi.gumroad.com", kw:"gumroad 검럼로드 디지털 에셋 템플릿 번들 숏폼" }
-  ];
-
-  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
-
-  /* ================= 목록 렌더 / 필터 ================= */
-  var state = { cat:"all", q:"" };
-  var listEl = document.getElementById("productList");
-  var emptyEl = document.getElementById("empty");
-  var countEl = document.getElementById("count");
-  var qEl = document.getElementById("q");
-  var clearQEl = document.getElementById("clearQ");
-
-  function cardHTML(p){
-    return '<article class="card" data-no="' + p.no + '">' +
-      '<div class="card-top">' +
-        '<span class="badge c' + p.cat + '">#' + esc(p.no) + '</span>' +
-        '<span class="cattag">' + esc(CAT_NAME[p.cat] || "") + '</span>' +
-        '<span class="price">' + esc(p.price) + '</span>' +
-      '</div>' +
-      '<h3>' + esc(p.name) + '</h3>' +
-      '<p class="feat">' + esc(p.feat) + '</p>' +
-      '<a class="go' + (p.kind === "store" ? " store" : "") + '" href="' + esc(p.url) + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(p.name + " " + p.btn) + '">' +
-        esc(p.btn) + ' <span class="arrow" aria-hidden="true">→</span>' +
-      '</a>' +
-    '</article>';
-  }
-
-  function matches(p){
-    if (state.cat !== "all" && p.cat !== state.cat) return false;
-    var q = state.q.trim().toLowerCase().replace(/^#/, "").replace(/\s+/g, "");
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+function spriteOf(id){
+  const k = (id - 1) % 100, sp = Math.floor((id - 1) / 100);
+  const col = k % 10, row = Math.floor(k / 10);
+  return {url: 'thumbs/sprite_' + sp + '.jpg', pos: (col * 100 / 9).toFixed(4) + '% ' + (row * 100 / 9).toFixed(4) + '%'};
+}
+function applyFilter(){
+  const q = curQ.trim().toLowerCase();
+  filtered = ITEMS.filter(o => {
+    if (curCat !== '전체' && o.c !== curCat) return false;
     if (!q) return true;
-    var hay = (p.no + p.name + p.feat + (CAT_NAME[p.cat] || "") + p.kw).toLowerCase().replace(/\s+/g, "");
-    return hay.indexOf(q) !== -1;
-  }
-
-  function render(){
-    var list = PRODUCTS.filter(matches);
-    listEl.innerHTML = list.map(cardHTML).join("");
-    countEl.innerHTML = (state.cat === "all" && !state.q.trim())
-      ? '전체 <b>' + list.length + '</b>개 상품'
-      : '찾은 상품 <b>' + list.length + '</b>개';
-    emptyEl.classList.toggle("on", list.length === 0);
-    listEl.style.display = list.length ? "" : "none";
-    clearQEl.hidden = !qEl.value;
-  }
-
-  qEl.addEventListener("input", function(){ state.q = qEl.value; render(); });
-  clearQEl.addEventListener("click", function(){ qEl.value = ""; state.q = ""; render(); qEl.focus(); });
-
-  document.getElementById("chips").addEventListener("click", function(e){
-    var b = e.target.closest(".chip");
-    if (!b) return;
-    state.cat = b.getAttribute("data-cat");
-    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){ c.classList.toggle("on", c === b); });
-    render();
+    if (String(o.i) === q || String(o.i).startsWith(q)) return true;
+    return o.n.toLowerCase().includes(q);
   });
-
-  document.getElementById("resetAll").addEventListener("click", function(){
-    state.cat = "all"; state.q = ""; qEl.value = "";
-    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){ c.classList.toggle("on", c.getAttribute("data-cat") === "all"); });
-    render();
-  });
-
-  /* ================= 탭 ================= */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  function selectTab(id){
-    tabs.forEach(function(t){
-      var on = t.getAttribute("data-tab") === id;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      var panel = document.getElementById(t.getAttribute("data-tab"));
-      panel.classList.toggle("on", on);
-      if (on) panel.removeAttribute("hidden"); else panel.setAttribute("hidden", "");
-    });
+  shown = PAGE;
+  renderList(true);
+}
+function rowHTML(o){
+  const col = CATCOLOR[o.c] || '#888';
+  let img = '';
+  if (o.t){ const sp = spriteOf(o.i); img = `<span class="thumb" style="background-image:url('${sp.url}');background-position:${sp.pos}" loading="lazy" data-id="${o.i}"></span>`; }
+  const old = (o.o && o.o > o.p) ? `<s>${won(o.o)}</s>` : '';
+  const price = o.p ? `<div class="price">${won(o.p)}${old}</div>` : `<div class="price none">쿠팡에서 가격 확인</div>`;
+  const badge = o.b ? `<span>${esc(o.b)}</span>` : '';
+  return `<li class="item" id="p${o.i}" data-id="${o.i}">
+    <span class="no">#${o.i}</span>
+    <div class="thumbwrap ${o.t ? '' : 'noimg'}">${img}<span class="thumbph" aria-hidden="true">🛍️</span></div>
+    <div class="body">
+      <div class="nm">${esc(o.n)}</div>
+      <div class="meta"><span class="cat"><i class="dot" style="--c:${col}"></i>${esc(o.c)}</span>${badge}</div>
+      ${price}
+    </div>
+    <a class="buy" href="${esc(o.u)}" target="_blank" rel="sponsored nofollow noopener">구매하기</a>
+  </li>`;
+}
+function renderList(reset){
+  if (reset) listEl.innerHTML = '';
+  const slice = filtered.slice(0, shown);
+  const frag = slice.slice(shown === PAGE || reset ? 0 : Math.max(0, listEl.children.length)).map(rowHTML).join('');
+  if (reset) listEl.innerHTML = slice.map(rowHTML).join('');
+  else listEl.insertAdjacentHTML('beforeend', frag);
+  if (!filtered.length){ listEl.innerHTML = '<li class="empty">조건에 맞는 상품이 없습니다.</li>'; }
+  cntEl.textContent = (curCat === '전체' && !curQ.trim() ? '전체 ' : '') + filtered.length + '개' + (curQ.trim() ? ` · “${curQ.trim()}” 검색` : '');
+  const remain = filtered.length - shown;
+  moreEl.innerHTML = remain > 0 ? `<button id="btnMore">더 보기 (${remain}개 남음)</button>` : '';
+  if (remain > 0) $('#btnMore').addEventListener('click', () => { shown += PAGE; renderList(false); });
+}
+function renderChips(){
+  let h = `<button class="chip ${curCat==='전체'?'on':''}" data-cat="전체" role="tab">전체 <span class="n">${ITEMS.length}</span></button>`;
+  for (const c of CATS){
+    const n = ITEMS.filter(o => o.c === c).length;
+    if (!n) continue;
+    h += `<button class="chip ${curCat===c?'on':''}" data-cat="${esc(c)}" role="tab">${esc(c)} <span class="n">${n}</span></button>`;
   }
-  tabs.forEach(function(t){
-    t.addEventListener("click", function(){ selectTab(t.getAttribute("data-tab")); });
-  });
+  chipsEl.innerHTML = h;
+  chipsEl.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    curCat = b.dataset.cat; renderChips(); applyFilter();
+  }));
+}
+qEl.addEventListener('input', () => { curQ = qEl.value; applyFilter(); });
 
-  /* ================= 공통 유틸 ================= */
-  function num(id){
-    var v = parseFloat(String(document.getElementById(id).value).replace(/,/g, ""));
-    return isFinite(v) ? v : NaN;
-  }
-  function won(n){
-    var r = Math.round(n);
-    var s = Math.abs(r).toLocaleString("ko-KR");
-    return (r < 0 ? "-" : "") + s + "원";
-  }
-  function dec(n, d){
-    return Number(n).toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d });
-  }
-  function raw(el){ return el.replace(/</g, "&lt;"); }
-
-  /* ================= 계산기 1: 단위당 가성비 ================= */
-  var UNIT_LABEL = { g:"g", mL:"mL", "개":"개", "매":"매" };
-  function calc1(){
-    var ap = num("aPrice"), aa = num("aAmt"), bp = num("bPrice"), ba = num("bAmt");
-    var unit = document.getElementById("unit").value;
-    document.getElementById("aUnitSuf").textContent = unit;
-    document.getElementById("bUnitSuf").textContent = unit;
-    var out = document.getElementById("r1");
-    if (!(ap > 0 && aa > 0 && bp > 0 && ba > 0)) {
-      out.innerHTML = '<div class="verdict plain">가격과 용량을 모두 입력하면 단위당 가격을 비교해 드려요.</div>';
-      return;
+// 스크롤 시 자동 더 불러오기
+if ('IntersectionObserver' in window){
+  const io = new IntersectionObserver(es => {
+    if (es.some(e => e.isIntersecting) && filtered.length > shown){
+      shown += PAGE; renderList(false);
     }
-    var a100 = ap / aa * 100, b100 = bp / ba * 100;
-    var a1 = ap / aa, b1 = bp / ba;
-    var label = "100" + UNIT_LABEL[unit] + "당";
-    var html = '' +
-      '<div class="res-row"><span class="k">A 상품 · ' + label + '</span><span class="v">' + dec(a100, 1) + '원</span></div>' +
-      '<div class="res-row"><span class="k">B 상품 · ' + label + '</span><span class="v">' + dec(b100, 1) + '원</span></div>' +
-      '<div class="res-row"><span class="k">1' + UNIT_LABEL[unit] + '당</span><span class="v">A ' + dec(a1, 2) + '원 · B ' + dec(b1, 2) + '원</span></div>';
-    var diff = Math.abs(a100 - b100);
-    if (diff < 0.05) {
-      html += '<div class="verdict plain">두 상품의 단위당 가격이 사실상 같아요.</div>';
-    } else {
-      var cheap = a100 < b100 ? "A" : "B";
-      var exp = Math.max(a100, b100);
-      var pct = diff / exp * 100;
-      html += '<div class="verdict">🏆 ' + cheap + ' 상품이 ' + dec(pct, 1) + '% 더 저렴해요' +
-              '<span class="vs">' + label + ' <b>' + dec(diff, 1) + '원</b> 차이 · 10개 사면 ' + won(diff * 10) + ' 아껴요</span></div>';
+  }, {rootMargin: '600px 0px'});
+  io.observe(sentinel);
+}
+// 스프라이트 로드 실패 시 대체 표시
+(function(){
+  try{
+    for (let i = 0; i < 2; i++){
+      const probe = new Image();
+      probe.onerror = () => document.querySelectorAll('.thumbwrap').forEach(w => { if (w.querySelector('.thumb')) w.classList.add('noimg'); });
+      probe.src = 'thumbs/sprite_' + i + '.jpg';
     }
-    out.innerHTML = html;
-  }
-
-  /* ================= 계산기 2: 통신비 위약금 손익 ================= */
-  function calc2(){
-    var cur = num("curFee"), months = num("leftMonths"), pen = num("penalty"), alt = num("altFee");
-    var out = document.getElementById("r2");
-    if (!(cur > 0 && alt > 0 && months >= 0 && pen >= 0)) {
-      out.innerHTML = '<div class="verdict plain">현재 요금·남은 약정·위약금·알뜰폰 요금을 입력하면 손익분기를 계산해 드려요.</div>';
-      return;
-    }
-    var saving = cur - alt;
-    if (saving <= 0) {
-      out.innerHTML = '<div class="verdict warn">알뜰폰 요금이 지금 요금과 같거나 더 비싸요. 월 절약액이 없으면 갈아타도 이득이 없어요.</div>';
-      return;
-    }
-    var bep = pen <= 0 ? 0 : Math.ceil(pen / saving);
-    var inTerm = saving * months - pen;
-    var y1 = saving * 12 - pen;
-    var y2 = saving * 24 - pen;
-    var html = '' +
-      '<div class="res-row"><span class="k">한 달에 아끼는 돈</span><span class="v pos">' + won(saving) + '</span></div>' +
-      '<div class="res-row"><span class="k">손익분기 (위약금 회수)</span><span class="v">' + (bep === 0 ? "위약금 0원 · 바로 이득" : bep + "개월") + '</span></div>' +
-      '<div class="res-row"><span class="k">남은 약정 ' + Math.round(months) + '개월 동안의 순이익</span><span class="v ' + (inTerm >= 0 ? "pos" : "neg") + '">' + won(inTerm) + '</span></div>' +
-      '<div class="res-row"><span class="k">1년 절약액 (위약금 차감)</span><span class="v ' + (y1 >= 0 ? "pos" : "neg") + '">' + won(y1) + '</span></div>' +
-      '<div class="res-row"><span class="k">2년 절약액 (위약금 차감)</span><span class="v ' + (y2 >= 0 ? "pos" : "neg") + '">' + won(y2) + '</span></div>' +
-      '<div class="bigres"><div class="lab">지금 갈아타면 본전까지</div><div class="val">' + (bep === 0 ? "0" : bep) + '<small>개월</small></div><div class="sub">' + (bep === 0 ? "위약금이 없어 바로 이득이에요" : "위약금 " + won(pen) + " ÷ 월 절약 " + won(saving)) + '</div></div>';
-
-    if (bep <= months) {
-      html += '<div class="verdict">✅ 지금 갈아타도 좋아요 — 남은 약정 ' + Math.round(months) + '개월 안에 위약금을 뽑고 ' + won(inTerm) + ' 이득이에요.</div>';
-    } else {
-      html += '<div class="verdict warn">⏳ 남은 약정이 ' + Math.round(months) + '개월뿐이라, 지금 옮기면 위약금을 다 못 뽑아요. 약정이 끝난 뒤 위약금 없이 옮기는 게 유리해요.<span class="vs">약정 종료 후 이동 시 1년 절약 ' + won(saving * 12) + ' · 2년 절약 ' + won(saving * 24) + '</span></div>';
-    }
-    out.innerHTML = html;
-  }
-
-  /* ================= 계산기 3: 부업·알바 시급 ================= */
-  var MIN_WAGE_2026 = 10320;
-  function calc3(){
-    var inc = num("income"), cost = num("cost"), h = num("hours"), m = num("mins");
-    var out = document.getElementById("r3");
-    if (!(inc > 0) || !(h >= 0) || !(m >= 0)) {
-      out.innerHTML = '<div class="verdict plain">총 수입과 실제 투입 시간을 입력하면 실수령 시급을 계산해 드려요.</div>';
-      return;
-    }
-    var totalH = h + m / 60;
-    if (totalH <= 0) {
-      out.innerHTML = '<div class="verdict plain">투입 시간을 1분 이상 입력해 주세요.</div>';
-      return;
-    }
-    var net = inc - cost;
-    var wage = net / totalH;
-    var ratio = wage / MIN_WAGE_2026 * 100;
-    var gap = wage - MIN_WAGE_2026;
-    var ok = gap >= 0;
-    var html = '' +
-      '<div class="bigres"><div class="lab">내 실수령 시급</div><div class="val">' + dec(wage, 0) + '<small>원</small></div><div class="sub">실수령 ' + won(net) + ' ÷ ' + dec(totalH, 1) + '시간</div></div>' +
-      '<div class="res-row" style="margin-top:10px;"><span class="k">총 수입 − 수수료·비용</span><span class="v">' + won(inc) + ' − ' + won(cost) + ' = ' + won(net) + '</span></div>' +
-      '<div class="res-row"><span class="k">실제 투입시간</span><span class="v">' + dec(totalH, 1) + '시간</span></div>' +
-      '<div class="res-row"><span class="k">2026년 최저임금</span><span class="v">' + won(MIN_WAGE_2026) + ' / 시간</span></div>' +
-      '<div class="res-row"><span class="k">최저임금 대비</span><span class="v">' + dec(ratio, 1) + '% <span class="badge-min ' + (ok ? "ok" : "no") + '">' + (ok ? "+" : "") + won(gap) + '</span></span></div>';
-    if (ok) {
-      html += '<div class="verdict">👍 최저임금보다 시간당 ' + won(gap) + ' 더 받고 있어요. (최저임금의 ' + dec(ratio, 0) + '%)</div>';
-    } else {
-      html += '<div class="verdict warn">⚠️ 최저임금보다 시간당 ' + won(-gap) + ' 적어요. 비용·투입시간을 다시 점검해 보세요.</div>';
-    }
-    out.innerHTML = html;
-  }
-
-  /* ================= 입력 이벤트 바인딩 ================= */
-  ["aPrice","aAmt","bPrice","bAmt","unit"].forEach(function(id){
-    document.getElementById(id).addEventListener("input", calc1);
-    document.getElementById(id).addEventListener("change", calc1);
-  });
-  ["curFee","leftMonths","penalty","altFee"].forEach(function(id){
-    document.getElementById(id).addEventListener("input", calc2);
-  });
-  ["income","cost","hours","mins"].forEach(function(id){
-    document.getElementById(id).addEventListener("input", calc3);
-  });
-
-  /* ================= 시작 ================= */
-  render();
-  calc1(); calc2(); calc3();
+  }catch(e){}
 })();
+
+// #번호 해시로 바로 찾기 (예: /#p7)
+function openHash(){
+  const m = (location.hash || '').match(/^#(?:p)?(\d+)$/);
+  if (!m) return;
+  const id = +m[1];
+  const idx = ITEMS.findIndex(o => o.i === id);
+  if (idx < 0) return;
+  curCat = '전체'; curQ = ''; qEl.value = '';
+  filtered = ITEMS; shown = Math.max(PAGE, idx + 1);
+  renderChips(); renderList(true);
+  const el = document.getElementById('p' + id);
+  if (el) el.scrollIntoView({behavior:'smooth', block:'center'});
+}
+window.addEventListener('hashchange', openHash);
+window.addEventListener('scroll', () => { topEl.classList.toggle('on', window.scrollY > 600); }, {passive:true});
+topEl.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+renderChips(); applyFilter(); openHash();
 </script>
 </body>
 </html>
