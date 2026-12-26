@@ -171,7 +171,7 @@ function renderList(reset){
   if (reset) listEl.innerHTML = slice.map(rowHTML).join('');
   else listEl.insertAdjacentHTML('beforeend', frag);
   if (!filtered.length){ listEl.innerHTML = '<li class="empty">조건에 맞는 상품이 없습니다.</li>'; }
-  cntEl.textContent = (curCat === '전체' && !curQ.trim() ? '전체 ' : '') + filtered.length + '개' + (curQ.trim() ? ` · “${curQ.trim()}” 검색` : '');
+  cntEl.textContent = (curCat === '전체' && !curQ.trim() ? '전체 ' : '') + filtered.length.toLocaleString('ko-KR') + '개' + (curQ.trim() ? ` · “${curQ.trim()}” 검색` : '');
   const remain = filtered.length - shown;
   moreEl.innerHTML = remain > 0 ? `<button id="btnMore">더 보기 (${remain}개 남음)</button>` : '';
   if (remain > 0) $('#btnMore').addEventListener('click', () => { shown += PAGE; renderList(false); });
